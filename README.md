@@ -2,9 +2,11 @@
 
 Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, soạn lại từ slide của thầy (Mishkin Ch.1, 2, 6, 11, 12, 13; Viney Ch.2, 4), bản ghi buổi học 12/11 và sách Pearson Ch.15.
 
+**Mở web ôn tập: https://midsummerrain.github.io/on-thi-fmi/**
+
 ## Trong repo có gì
 
-- **index.html**: web ôn tập. Tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng. Có 10 bài học, thẻ nhớ tự lên lịch ôn, 255 câu trắc nghiệm có giải thích, bài tập tính tự đổi số, thi thử và trang Trọng tâm thi.
+- **index.html**: web ôn tập, chính là trang ở link trên. Cũng có thể tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng. Có 10 bài học, thẻ nhớ tự lên lịch ôn, 255 câu trắc nghiệm có giải thích, bài tập tính tự đổi số, thi thử và trang Trọng tâm thi.
 - **Huong-dan-hoc-FMI.pdf**: bản để đọc và in, 85 trang, cùng nội dung với web.
 
 ## Trọng tâm thi
