@@ -27,7 +27,7 @@
   --red:#cc1f1a; --red-soft:#ffe4df; --on-red:#ffffff;
   --ok:#0b7333; --ok-soft:#dcf4c9;
   --band:#ffe14d; --band-ink:#16130c; --band-line:#16130c;
-  --sky:#cfe9fc; --sky-ink:#16130c; --sky-line:#16130c; --sky-mark:#a6d5f7;
+  --sky:#a3d6ff; --sky-ink:#0b1524; --sky-line:#0a5cb0; --sky-mark:#7cc4ff; --sky-chip:#0a5cb0; --sky-chip-ink:#ffffff;
   --read:68ch; --w:960px;
   --font:"Poppins","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
@@ -38,7 +38,7 @@
   --red:#ff7b68; --red-soft:#40160f; --on-red:#15130c;
   --ok:#8fe39b; --ok-soft:#123a1b;
   --band:#2c2706; --band-ink:#fbf4dc; --band-line:#ffe14d;
-  --sky:#15384f; --sky-ink:#eaf6ff; --sky-line:#8fd0f7; --sky-mark:#235a7c;
+  --sky:#1c5a8c; --sky-ink:#f3faff; --sky-line:#6cc4ff; --sky-mark:#2b77b8; --sky-chip:#6cc4ff; --sky-chip-ink:#0b1524;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -119,7 +119,7 @@ label.inline select{flex:1 1 auto;min-width:0;width:auto;max-width:100%;text-ove
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:.84rem;font-weight:600;white-space:nowrap;vertical-align:middle;line-height:1.5}
 .tag .ic{width:14px;height:14px}
 .tag.ok{color:var(--ok)}
-.tag.hot{background:var(--sky);color:var(--sky-ink);border:1.5px solid var(--sky-line);padding:0 5px}
+.tag.hot{background:var(--sky-chip);color:var(--sky-chip-ink);border:1.5px solid var(--sky-chip);padding:0 6px}
 .tag.now{background:var(--hl);color:var(--hl-ink);padding:0 5px}
 .bar{height:12px;background:var(--paper);border:var(--bw) solid var(--line)}
 .bar > i{display:block;height:100%;background:var(--fill)}
@@ -199,8 +199,8 @@ ol.next li.first b{background:var(--hl);color:var(--hl-ink);padding:0 4px;margin
 .lesson section > h3{display:block;border-bottom:var(--bw) solid var(--line);padding-bottom:6px}
 .lesson section > h3::after{content:"";display:table;clear:both}
 .lesson p,.lesson li{max-width:var(--read)}
-section.hot{border:2px solid var(--sky-line);background:var(--sky);color:var(--sky-ink);padding:2px 18px 14px}
-section.hot::before{content:attr(data-thi);display:inline-block;background:var(--sky-ink);color:var(--sky);font-weight:700;font-size:.86rem;padding:1px 8px;margin-top:12px}
+section.hot{border:3px solid var(--sky-line);border-left-width:10px;background:var(--sky);color:var(--sky-ink);padding:2px 18px 14px}
+section.hot::before{content:attr(data-thi);display:inline-block;background:var(--sky-chip);color:var(--sky-chip-ink);font-weight:700;font-size:.86rem;padding:1px 8px;margin-top:12px}
 section.hot > h3{margin-top:.2em}
 section.self{border:2px dashed var(--line);padding:4px 16px 10px}
 section.self > h3{border-bottom:0}
@@ -429,22 +429,26 @@ ul.tasks li.now a{font-weight:600}
 }
 
 /* Đợt 8: xanh da trời pastel = chỗ thầy nói về đề thi, hoặc phần dùng trong bài thầy nói sẽ ra thi */
-mark.thi{background:var(--sky-mark);color:var(--sky-ink);padding:0 3px}
+mark.thi{background:var(--sky-mark);color:var(--sky-ink);padding:0 3px;border-bottom:3px solid var(--sky-line);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .thi-tag{margin:0 0 8px;font-size:.88rem;line-height:1.55;white-space:normal;font-family:var(--font)}
-.thi-tag > b:first-child{display:inline-block;background:var(--sky-ink);color:var(--sky);padding:0 7px;margin-right:4px}
+.thi-tag > b:first-child{display:inline-block;background:var(--sky-chip);color:var(--sky-chip-ink);padding:0 7px;margin-right:4px}
 .thi-tag.plain{font-weight:500}
 .thi-tag a.clip{margin:2px 2px 0 0;vertical-align:middle}
-.f.thi,div.box-thi,.chap.thi{background:var(--sky);color:var(--sky-ink);border:2px solid var(--sky-line)}
+.f.thi,div.box-thi,.chap.thi{background:var(--sky);color:var(--sky-ink);border:3px solid var(--sky-line);border-left-width:10px}
 div.box-thi{padding:12px 16px 2px;margin:16px 0}
 div.box-thi > .two{margin-top:8px}
 div.box-thi .card{background:var(--paper);color:var(--ink)}
 .chap.thi.now{border-left:10px solid var(--hl)}
-.tr p.thi{background:var(--sky);color:var(--sky-ink);border-color:var(--sky-line)}
+.tr p.thi{background:var(--sky);color:var(--sky-ink);border:2px solid var(--sky-line);border-left-width:7px}
 .tr p.thi.now{background:var(--hl);color:var(--hl-ink)}
 ol.steps.thi,ul.said li.thi,li.thi{background:var(--sky);color:var(--sky-ink)}
-ol.steps.thi{border:2px solid var(--sky-line);padding:10px 14px 10px 2.4em}
-ul.said li.thi,li.thi{border:2px solid var(--sky-line);padding:6px 10px;margin:6px 0}
-.band.sky{--band:var(--sky);--band-ink:var(--sky-ink);--band-line:var(--sky-line)}
+ol.steps.thi{border:3px solid var(--sky-line);border-left-width:10px;padding:10px 14px 10px 2.4em}
+ul.said li.thi,li.thi{border:3px solid var(--sky-line);border-left-width:10px;padding:6px 10px;margin:6px 0}
+.band.sky{--band:var(--sky);--band-ink:var(--sky-ink);--band-line:var(--sky-line);border-top:6px solid var(--sky-line);border-bottom-width:6px}
+.band.sky .kick{display:inline-block;background:var(--sky-chip);color:var(--sky-chip-ink);padding:1px 8px}
+.contents li.hotrow a{background:var(--sky);color:var(--sky-ink);border-left:10px solid var(--sky-line)}
+.contents li.hotrow a:hover{background:var(--sky-mark)}
+.contents li.hotrow small{color:inherit}
 .band .kick{font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:.2em 0 0}
 .skyband h2{margin:.15em 0 .3em}
 .skyband .f{background:var(--paper);color:var(--ink);margin:12px 0}
@@ -495,13 +499,14 @@ section.flash > h3{background:var(--hl);color:var(--hl-ink)}
 
 @media print{
   @page{size:A4;margin:16mm 15mm}
-  :root,[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#16130c;--ink2:#4a3a0a;--line:#16130c;--hl:#ffe14d;--hl-ink:#16130c;--hl-soft:#fff6bf;--fill:#ffe14d;--sky:#cfe9fc;--sky-ink:#16130c;--sky-line:#16130c;--sky-mark:#a6d5f7;--red:#cc1f1a;--red-soft:#ffe4df;--on-red:#fff;--ok:#0b7333;--ok-soft:#dcf4c9;--band:#ffe14d;--band-ink:#16130c;--band-line:#16130c;color-scheme:light}
+  :root,[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#16130c;--ink2:#4a3a0a;--line:#16130c;--hl:#ffe14d;--hl-ink:#16130c;--hl-soft:#fff6bf;--fill:#ffe14d;--sky:#a3d6ff;--sky-ink:#0b1524;--sky-line:#0a5cb0;--sky-mark:#7cc4ff;--sky-chip:#0a5cb0;--sky-chip-ink:#fff;--red:#cc1f1a;--red-soft:#ffe4df;--on-red:#fff;--ok:#0b7333;--ok-soft:#dcf4c9;--band:#ffe14d;--band-ink:#16130c;--band-line:#16130c;color-scheme:light}
   html{background:#fff}
   body{font-size:10.5pt;line-height:1.55;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .top,.tabbar,.readbar,#toast,.noprint,a.clip,.toc-l{display:none!important}
   .print-only{display:block}
   main{max-width:none;padding:0}
   .band,.band.head{margin:0 0 12px;padding:14px 16px;border:2px solid var(--line)}
+  .band.sky{border:3px solid var(--sky-line);border-left-width:10px}
   .pbreak{break-before:page}
   .f,.ex,.trap,p.mem,.card,details.chk,tr,.tl,.quick,.chap,.asks{break-inside:avoid}
   h2,h3,h4{break-after:avoid}
@@ -2972,7 +2977,7 @@ function knowHome(m){
   ${wk?`<p class="hint">${t(`Bài ${wk.l.no} đang đúng ${Math.round(wk.a*100)}% câu trắc nghiệm, thấp nhất trong các bài đã học.`,`Chapter ${wk.l.no} is at ${Math.round(wk.a*100)}% on MCQs, your weakest finished chapter.`)} <a class="btn small" href="#trac-nghiem/${wk.l.no}/ngay">${t('Luyện lại','Practise it')}</a></p>`:''}
   <div class="parts">${PARTS.map((P,i)=>{const [nm,why]=P[LG()];return `<section class="part"><p class="pk">${t('Phần','Part')} ${i+1}</p><h2>${nm}</h2><p class="pw">${why}</p>
     <ol class="contents">${P.ls.map(no=>{const l=LX(lessonByNo(no)), s=lessonState(l);const mid=!s.read&&s.pct>0;
-      return `<li><a href="#bai-${no}${mid?'/tiep':''}"><span class="n">${no}</span><span class="t"><b>${esc(l.title)}</b><small>${esc(l.goal)}</small><small class="src">${esc(l.src)}</small></span><span class="s">${l.exam?`<span class="tag hot">${t('Ra thi','Exam problem')}</span>`:''}${s.read?`<span class="tag ok">${I.check}${t('Đã học','Finished')}</span>`:mid?`<span class="tag now">${t('Đang đọc','Reading')} ${s.pct}%</span>`:`<span>${l.mins} ${t('phút','min')}</span>`}${s.qst.seen?`<span>${t('Trắc nghiệm','MCQ')} ${s.qst.right}/${s.qst.seen}</span>`:''}${s.read&&s.weak?`<span class="tag now">${t('Cần ôn','Review')}</span>`:''}</span></a></li>`;}).join('')}</ol></section>`;}).join('')}</div>
+      return `<li${l.exam?' class="hotrow"':''}><a href="#bai-${no}${mid?'/tiep':''}"><span class="n">${no}</span><span class="t"><b>${esc(l.title)}</b><small>${esc(l.goal)}</small><small class="src">${esc(l.src)}</small></span><span class="s">${l.exam?`<span class="tag hot">${t('Ra thi','Exam problem')}</span>`:''}${s.read?`<span class="tag ok">${I.check}${t('Đã học','Finished')}</span>`:mid?`<span class="tag now">${t('Đang đọc','Reading')} ${s.pct}%</span>`:`<span>${l.mins} ${t('phút','min')}</span>`}${s.qst.seen?`<span>${t('Trắc nghiệm','MCQ')} ${s.qst.right}/${s.qst.seen}</span>`:''}${s.read&&s.weak?`<span class="tag now">${t('Cần ôn','Review')}</span>`:''}</span></a></li>`;}).join('')}</ol></section>`;}).join('')}</div>
   <details class="more"><summary>${t('Cài đặt và sao lưu tiến độ','Settings and progress backup')}</summary>
   <p class="muted">${t('Tiến độ nằm trong trình duyệt này. Xóa dữ liệu trình duyệt hoặc đổi máy sẽ mất, nên thỉnh thoảng tải file sao lưu.','Your progress is stored in this browser. Clearing browser data or switching devices loses it, so download a backup now and then.')}</p>
   <div class="row"><button class="btn" id="exp">${t('Tải file sao lưu','Download backup')}</button><label class="btn">${t('Khôi phục từ file','Restore from file')}<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn danger" id="rst">${t('Xóa toàn bộ tiến độ','Delete all progress')}</button></div>
