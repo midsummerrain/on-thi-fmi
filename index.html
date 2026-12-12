@@ -198,8 +198,6 @@ ol.next li.first b{background:var(--hl);color:var(--hl-ink);padding:0 4px;margin
 .lesson section{margin:28px 0;padding-top:4px}
 .lesson section > h3{display:block;border-bottom:var(--bw) solid var(--line);padding-bottom:6px}
 .lesson section > h3::after{content:"";display:table;clear:both}
-.say{display:inline-flex;align-items:center;gap:5px;float:right;margin:2px 0 4px 12px;border:var(--bw) solid var(--line);background:var(--paper);font-size:.8rem;padding:3px 10px;cursor:pointer;color:var(--ink);font-weight:600}
-.say:hover{background:var(--hl);color:var(--hl-ink)}
 .lesson p,.lesson li{max-width:var(--read)}
 section.hot{border:2px solid var(--sky-line);background:var(--sky);color:var(--sky-ink);padding:2px 18px 14px}
 section.hot::before{content:attr(data-thi);display:inline-block;background:var(--sky-ink);color:var(--sky);font-weight:700;font-size:.86rem;padding:1px 8px;margin-top:12px}
@@ -253,7 +251,7 @@ details.chk > summary{cursor:pointer;padding:10px 0;font-weight:500;list-style-p
 details.chk[open] > summary{border-bottom:var(--bw) dashed var(--line)}
 details.chk > :not(summary){margin:8px 0}
 a.clip{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:600;text-decoration:none;border:var(--bw) solid var(--line);color:var(--ink);padding:2px 12px;background:var(--paper);cursor:pointer;margin:2px 0}
-a.clip::before{content:"";flex:none;width:.75em;height:.75em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3l15 9-15 9z'/%3E%3C/svg%3E")}
+a.clip::before{content:"";flex:none;width:.75em;height:.75em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18v3H3zM3 10.5h18v3H3zM3 16h12v3H3z'/%3E%3C/svg%3E")}
 a.clip:hover{background:var(--hl);color:var(--hl-ink)}
 .endnote{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:500;margin:.6em 0 0}
 .endnote:empty{display:none}
@@ -301,10 +299,9 @@ a.clip:hover{background:var(--hl);color:var(--hl-ink)}
 .sol{border-top:var(--bw) dashed var(--line);margin-top:12px;padding-top:6px}
 
 /* Bài giảng */
-.lec{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
-.player{position:sticky;top:70px;background:var(--paper);border:2px solid var(--line);padding:10px}
-.player video{width:100%;max-height:52vh;background:#16130c;display:block}
-.player video.audio{height:54px;background:transparent}
+.lec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.lectabs{display:none}
+#p2{position:sticky;top:70px}
 .chap{border:var(--bw) solid var(--line);background:var(--paper);padding:10px 16px;margin:10px 0}
 .chap.now{border-width:2px;background:var(--hl-soft)}
 .chap.silent{border-style:dashed}
@@ -312,10 +309,10 @@ a.clip:hover{background:var(--hl);color:var(--hl-ink)}
 .chap .tm{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);cursor:pointer;background:none;border:0;padding:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
 .chap .tm:hover{background:var(--hl);color:var(--hl-ink)}
 .chap ul{margin:.2em 0}
-.tr{max-height:70vh;overflow:auto;border:var(--bw) solid var(--line);background:var(--paper);padding:4px 12px}
+.tr{max-height:max(320px,calc(100vh - 290px));overflow:auto;border:var(--bw) solid var(--line);background:var(--paper);padding:4px 12px}
 .tr h4{position:sticky;top:0;background:var(--paper);margin:0;padding:8px 0 4px;font-size:.9rem;border-bottom:var(--bw) solid var(--line)}
-.tr p{margin:6px 0;padding:4px 8px;cursor:pointer;font-size:.9rem;border:1px solid transparent}
-.tr p:hover{border-color:var(--line)}
+.tr p{margin:6px 0;padding:4px 8px;font-size:.9rem;border:1px solid transparent}
+.tr p.now{border-color:var(--line)}
 .tr p.now{background:var(--hl);color:var(--hl-ink)}
 .tr p b{font-variant-numeric:tabular-nums;margin-right:6px}
 mark{background:var(--hl);color:var(--hl-ink);padding:0 2px}
@@ -326,10 +323,7 @@ mark{background:var(--hl);color:var(--hl-ink);padding:0 2px}
 .term > .row{align-items:flex-start}
 .term b[lang]{font-size:1.04rem}
 
-/* Thanh đọc to, thông báo */
-#tts{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));background:var(--paper);border:2px solid var(--line);padding:8px 10px;z-index:30;display:flex;gap:8px;align-items:center}
-#tts .now{flex:1;min-width:0;font-size:.88rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tts.msg .now{white-space:normal}
+/* Thông báo */
 #toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:40;background:var(--hl);border:2px solid #16130c;color:#16130c;padding:10px 16px;font-weight:500;max-width:calc(100% - 24px)}
 #toast.bad{background:var(--paper);border-color:var(--red);color:var(--red)}
 .notice{border:var(--bw) solid var(--line);background:var(--hl-soft);padding:9px 14px;font-size:.92rem}
@@ -338,7 +332,11 @@ mark{background:var(--hl);color:var(--hl-ink);padding:0 2px}
 
 @media (max-width:860px){
   .lec{grid-template-columns:1fr}
-  .player{position:static}
+  .lectabs{display:flex}
+  .lec[data-tab="1"] #p2,.lec[data-tab="2"] #p1{display:none}
+  #p2{position:static}
+  .tr{max-height:none;overflow:visible}
+  .tr h4{top:52px;z-index:2}
 }
 @media (max-width:760px){
   .nav{display:none}
@@ -347,7 +345,6 @@ mark{background:var(--hl);color:var(--hl-ink);padding:0 2px}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--ink);font-size:.72rem;font-weight:500;padding:7px 0 6px}
   .tabbar a .ic{width:22px;height:22px}
   .tabbar a[aria-current="page"]{background:var(--hl);color:var(--hl-ink);font-weight:600}
-  #tts{bottom:76px}
   #toast{top:62px}
   main{padding-bottom:170px}
 }
@@ -459,7 +456,7 @@ ul.said li.thi,li.thi{border:2px solid var(--sky-line);padding:6px 10px;margin:6
   :root,[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#16130c;--ink2:#4a3a0a;--line:#16130c;--hl:#ffe14d;--hl-ink:#16130c;--hl-soft:#fff6bf;--fill:#ffe14d;--sky:#cfe9fc;--sky-ink:#16130c;--sky-line:#16130c;--sky-mark:#a6d5f7;--red:#cc1f1a;--red-soft:#ffe4df;--on-red:#fff;--ok:#0b7333;--ok-soft:#dcf4c9;--band:#ffe14d;--band-ink:#16130c;--band-line:#16130c;color-scheme:light}
   html{background:#fff}
   body{font-size:10.5pt;line-height:1.55;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .top,.tabbar,.readbar,#tts,#toast,.noprint,.say,a.clip,.toc-l{display:none!important}
+  .top,.tabbar,.readbar,#toast,.noprint,a.clip,.toc-l{display:none!important}
   .print-only{display:block}
   main{max-width:none;padding:0}
   .band,.band.head{margin:0 0 12px;padding:14px 16px;border:2px solid var(--line)}
@@ -487,12 +484,6 @@ ul.said li.thi,li.thi{border:2px solid var(--sky-line);padding:6px 10px;margin:6
 </div></header>
 <main id="app" tabindex="-1"><p class="empty">Đang tải. Nếu trang vẫn trống, hãy mở bằng Microsoft Edge hoặc Chrome và bật JavaScript.</p></main>
 <nav class="tabbar" id="tabbar" aria-label="Các mục chính"></nav>
-<div id="tts" hidden role="region" aria-label="Đọc to">
-<button class="icon-btn" id="tts-pp" type="button" aria-label="Tạm dừng hoặc tiếp tục"></button>
-<span class="now"></span>
-<select id="tts-rate" aria-label="Tốc độ đọc"><option value="0.8">Chậm</option><option value="1">Vừa</option><option value="1.2">Nhanh</option><option value="1.4">Rất nhanh</option></select>
-<button class="icon-btn" id="tts-x" type="button" aria-label="Dừng đọc"></button>
-</div>
 <script>
 window.TRANSCRIPT=[[11, "First talk will be about. Learning là about the pricing model folder stop market ưm. Begonalar vào House can use a different time of model. Valuaing astock nha. And that will be very people and. One of the key ờ valation model that we ure the lot nha. Ờ in the practice is one."], [33, "So, we're going to learn about how we do it, and then computing the price of the common stock, as we can see on the slide now. OK, and after that, we will do some... Reviewing for my answering some multiple choice questions that I have prepared for you, yeah, so you will see that how we can actually."], [52, "Talk the exam where you will take the exam in. Like few weeks, right? Okay, so you have the ideas about what are some of the multiple job questions that you can have in the exam. So that will be our lesson today, okay? So let's get into the first one, okay? And."], [72, "So, first of all, let's see how we can actually computing the price or valuing the stock price. So, for computing the price of the common stock, again, the very basic model we use will be also using the cash flow. That generated by the stock in the future, right? So, so that we we also use the model that we learned last week about the debt security pricing, right? The last week we learned about discounted cash flow model, and so the cash flow will be..."], [100, "The coupon. And for the bond, right? Yeah, so we also use this kind of concept, OK, to valuing to to value the price of the common stock. OK, it's very. Um... Popular model, OK, like I said, all the... security company when they want to produce some report about the price valuation of a stock, they always use this model as their background for doing the valuing stock price. Okay, so in this model we have to..."], [130, "key information we need to obtain first, right? First of all, the cash flow, right? So how can we get the cash flow? And the cash flow here is not the historical cash flow, right? This will be the cash flow in the future, generated by owning the common stock of the company."], [148, "In in. The model of... Valuing the bond, it's very easy to calculate the cash flow in the future, right? Because bond is fixed income. Securities. So the income they generated, the cash flow they generated for the futures, we know, right? And they are, they are fixed from the very beginning. And we know exactly what's on the compound will be in the future, right?"], [174, "So, that's easy for bond to use the discounted cash flow model. OK, but for the store, yeah, it will be more challenging, yeah, because we have to predict, we have to forecast the cash flow generated by the company. And usually, because the stock will be a clamp to the future company's earning, right? So that's why we need to do the financial analysis. We need to do the forecasting, financial forecasting, to know what are the profit of the company."], [202, "In next five years, for example, and then we can use that forecasting profit, OK, to generate the cash flow. And use the future cash flow of the company, discount it back to the... The present, yeah, so we have the value, the present value of the stock, yeah, of the company, and then we can calculate the stock price again."], [224, "The second set of information we need to get will be the required rate of return, right? Because we need to have a discount rate, get back to the present, okay? So we need to know that, okay, with these cash flow of the company as generated. In the future, yeah, what are the required rate of return related to the stock to the company? OK, and we know that the return is associated with the risk, right? OK, so basically we would need to measuring."], [252, "how risky the business model of the company is in the future, in the next five years, and how volatile the cash flow of the companies will be in the future. And we use that level of risk of the cash flow to generate a Require a return to compensate for the fees they have, and then we use that risk premium right to compensate the required return to compensate the volatile cash flow as a discovery, and we discount the future cash flow back."], [280, "to the present and sum all the present value of the future cash flow together. So we have the. the present value of the company, okay? And then we can divide it by the total number of outstanding stock, right? So to know the value of the stock. Yeah, so that's the basic model that we have. Again, that's a concept that we use, again, for pricing common stock."], [303, "So, actually, because I... because of the uncertain cash flow of the company in the future. So actually, if you want to do the evaluation of the stock, you need to have a very complicated forecasting model of the company profit of the company cash flow. So based on the financial reporting they have in the past."], [324, "And then your assumption, and then you need to boot them into some. Complicated model get to generating the forecasting about the profit, about the revenue, about the cost, OK. Uh, doing with with with a certain assumption that you can get a cash flow, you can calculate cash flow again, but uh, that's not not in the scope of uh, our our course, because we..."], [347, "It requires you to have another course of financial reporting and forecasting, actually. Yeah. So you might learn it in the future with all the courses, yeah. But... When you already know about a cash flow, okay, you can actually apply this. Fundamental model, yeah, to value the stock price, yeah, so to..."], [368, "To make it simple for you, because we only want to learn about the principle of doing the evaluation, so we will use the dividend as a future cash flow for the company. So, company will generate profit in the future, and part of the profits will be... give back to the investor in terms of the dividends. And that dividends will be the very obvious cash flow we can see from the common stock, especially for the company who actually have a"], [396, "a stable business model already, right? They are in the market for some time and they can generate a stable profit every year and they also want to give back the net profit to the investor in terms of a dividend. So with this company, Okay, we can use dividend cash flow as the input for doing the..."], [415, "The valuation. OK, so that's we would we learn about this model using the cash flow update as dividend. OK, yeah."], [423, "So, let's take it into the first example. OK, so here we will have... one period valuation model, very in the simplest form of evaluation, just one period valuation model. It may not be invest here in 2026 and we want to hold the stock for only one year."], [460, "One be right, and then save it, OK? So, for this one investment, we can see right away the cash flow, future cash flow, right? OK, so we have two. Actually, two types of cash flow next year, right? At the end of next year, we sell. The stock, yeah, and we will have a cash flow when selling the stock, right? So, B will be there."], [513, "Yeah, the cat flow after we sell, yeah, so we receive back. And the cash flow SB, the price when we sell the stock, and another one will be the dividend next year, right? We also can expect some dividend next year, so that is the two cash flow we have for next year, right? Dividend and also the..."], [556, "The persist from selling the salt, OK? And then we divide them, yeah, because they only want beer, so we divide them with one plus the required rate of return, and this will be the we can have or not."], [585, "Also, other name for this one, we call them the cost of capital. Right, and this capital E equity, right, so sometimes we call them cost of equity, right, cost of equity, KE, right, KE kind of the capital, right, in terms of... Equity, so this is representing the required return of the equity for the company. OK, and then we divide them and divide with the discovery 1 plus K.E. and for both of the expected cash flow."], [647, "In next year. And then we have the present value, OK? And that present value will be the price for us, OK? And you can see this is the price, not the market price, right? This is intrinsic value, present price, and the price that we can get from the from doing the valuation from."], [688, "forecasting the cash flow in the future and then discount them back and discounting them back to the present. So we call them the intrinsic price or intrinsic value of the stock. And we use this value as a sensible price for the stock. We have to consider whether the stock is overpriced or underpriced, right? And we can use this"], [735, "As. it's a reference price for deciding, buying and selling the stock, right? So if the price we get here is higher than the market price, so it's meant that we have a good opportunity, right? Because maybe the market price, okay, in the future, they will go back to the level of the intrinsic value."], [779, "Right, yeah, so investor, we realize that this company actually need to have high price. OK, so if we buy now, we can get the profit. OK, or if the... intrinsic value is lower than the market price. This means that in the future, the investor can sell the stock, where they realize that this stock is not worth the price, the current price, so they can sell it, and the price will go down. So we need to sell it first, right? We don't want to"], [841, "Hold the stock that could the price could go down, OK, so we can decide to sell it right away, yeah. So, that's why we want to do the valuation right, to to find the intrinsic value, OK, of the stock and compare them with the compare the. The present value with the market price, right, to decide, buy or sell, and the stock."], [891, "Yeah, let's put them into the..."], [898, "A particular number of the example here. OK, so we have an example for you here, big number. So, we have a stock with on this with expected dividend, and the price next year will be 50 cent, right, 15 cent. For the dividend, it's $60.00 for the prize at the end of next year, but that's the prize that we can sell the stock, right?"], [916, "And we have discovering about 12%, yeah. And we can very easily to get the reference price for the intrinsic value, right? OK, so this is the total cash flow that we can have at the end of next year. And 12% will be the required rate of return. Yeah, discount rate, so we divide it with 1 + 12% here. We have to discount these future account flow back to the present. And the present value that we get will be..."], [939, "53.71 dollar. Okay, so this will be the... intrinsic value for the stock, again, the sensible level of the price, yeah, with the expect the cash flow they can generate it in the future, in next year, at the end of next year, right? Yeah. That's give you the idea again how to do the valuation of the stock, OK? But actually that's very simple, OK? And usually we don't use it in the real life, OK? Because it's we don't buy the stock and hold it only for one year, OK?"], [964, "Sometimes we want to know the price of a stock if we actually want to hold it longer. Then we are investor, right? So we want to have a long-term investment in a company. We want to becoming the long-term shareholder of company. Investment fund, for example, they don't just buying a stock and selling after one year. Again, they usually have the investment window for maybe two, at least two years or three years, or maybe for a long term will be five years."], [988, "So, whenever they want to buy a stock, they will see, again, it's a longer investment windows, OK? So, that is they need a better model than just one beer valuation model, right? Yeah, so let's see how they can. They can invest for the long term and how they price, but how do the pricing on common stock, yeah."], [1006, "So, here we will have the... Sometimes we call something we call generalized dividend valuation model. Yeah, generalized dividend valuation model, or dividend discounted cash flow. You can, you can send it. We still use the dividend as the expected future cash flow of the stock, but for the general model, we will assume..."], [1066, "That we have infinite sum, and... This means that we expect that we will hold the stock forever, OK? Yeah, to the infinite time. And we want to have the price is the sum of price and value of all dividends in the future. And we assume, right, we have some assumption. We assume that the company will be, is this for a long time, right?"], [1129, "they will survive, and they will still doing the business for a very long time. And during that time, they will buy dividends as a future cash flow, they give back to the investor. And we want to"], [1163, "calculate the present value of all the dividends, and sum them together to get the present value, the price that we want. So for doing that, again, we have a specific model for you to do. And the model we use here"], [1201, "Is Gordon Girls Model? OK, grow and grow model. OK, so this model actually assumed that dividend will grow at constant rate. okay the dividend grow at a constant rate G okay Forever, yeah, so every year they have the grow of dividend of 2%, right? OK, so you can very easily to calculate the dividend for each year, OK, by using the dividend of last year and multiply with 1 + g, right? So you have the dividend of next year."], [1280, "Again. And, uh... And you sum all the present value of the dividend to infinite, and we have the present value of the stock. And for the... For simplified model, OK, so we can get this model here, OK, so price of the stock will equal to the dividend. Next year, yeah, so you can see here, dividend next year, not."], [1347, "This year, OK, not at the present, at the end of next year, yeah, we get a dividend one. Yeah, next speed route. and divide it by K required return of the equity, right? KE, minus G. G is the constant growth rate of the dividend. And she had a constant growth rate of the dividend, so we simply using the dividend next year divided by K."], [1413, "Minor G, OK, so that's very simple, right? OK, so this model we call Gordon Grove model, and... And this will be used, will be useful for the company who have the disabled. dividend, right? Big company, actually. The company have been in the market for some time. They dominate the market. They maintain their growth, not at very fast rate, but a very stable rate. And they exist and they can maintain."], [1489, "That grow a stable gray for a long time, yeah, for a long time, yeah, so we can use this model for... These companies. Okay and. This model is. Actually, this formula is equal to the sum of all discounted. Dividend. OK, so if anyone want to prove this formula, you can try to do it. OK, but actually this one is actually the sum of all dividend, and you remember all dividend is grow at a constant rate. OK."], [1571, "Okay, so, uh..."], [1577, "But that Gordon Grow model is not actually very close to the real reality, right? Yes. So we cannot expect that every company have a very stable growth dividend and they can exist for a long time, right? Okay. So actually the one that we use, we are combining the growth"], [1594, "A garden model to the... To do the basic model of this coutic division, yeah. So we call them as a Tuesday girl model. And to stay grow model. Yeah, so we use this model then to simulate the... Different phase of growth of company, right? So usually a company, they will go through different phases of growing, right? For very beginning, they usually grow very fast. Yeah, they can overcome the very beginning of the history of the company."], [1627, "OK, they survive, and then they get the customer. Yeah, they are, they will be more familiar to the partners, the customers, and they are doing the business better and better. Yeah, usually in the very first phase of growing. they have a very fast grow rate, right? And not stable, right? In one year they can grow very fast, in next year there's something change and they can grow slower or even higher if things go in their favor. So first few years,"], [1657, "Not stable, right? Up and down a lot. OK, so for the first few years, we cannot use any. stable model, right? There's no shortcut to describing or to calculating. for calculating the discounting dividend of the first few years, because they are very unstable. But then we go to the stage again, the first stage is unstable stage, but for the second stage,"], [1681, "It's usually... Will be more stable right now, they becoming bigger, they have more stable business model, they have their customer base, and then they experiencing a... Something very similar to the the face of dividend grow and constant growing of cheese percent, right? Yeah, this meant that they will go."], [1703, "Go through the face of the garden growth model, right? Yeah. So, that's the two states that we have. Again, the first state, unstable one, and the second state, more stable, and we assume that the dividend in the second state will grow at a constant grade, G, and continue indefinitely."], [1723, "Yeah, basically, in the second stage, it will be the state for the garden grow model, right? OK, but the first stage, unstable one, yeah, so because of this unstable one, we don't have to solve cut for that, right? Yeah. And. And if we want to have the formula for the two-stage model, we can view this one. This will be the one that we can use for the..."], [1747, "To stay role model, OK, so it includes 2 components that you can see, right? The present value is the sum of the two parts, OK, and each part will be there. And... One. By collating the present value of the dividend, yeah. In this in this state, right? Yeah. So, for the first time, unstable dividend, OK? So, for the first time, it's very unstable, OK? So, we cannot do anything, right? We have no so cut."], [1777, "We have no formula, and we're only using the basic formula. Again, we divided the... The cash flow, and every year we calculate the cash flow every other the discounting. Uh, dividend every year, yeah, and sum them together for the first place, yeah, yeah. And for doing that, yeah, we can calculate the sum of present value of dividend, yeah, for the first few years."], [1804, "And then we coming to the second phase, and the second phase is represented by more stable growth rate. And with more stable growth rate, we can use the Gordon Grow model here, you can see, yeah, so the value N here is represent for the second phase, OK, all the dividend, yeah, in the..."], [1824, "The second phase will be discounted, yeah, will be discounted using the. Broad and role model, like you can see here, OK, yeah. So, once again, at the corner grow, you can see here when the draw said that the price is equal to the dividend one, right? The DVD next year, yeah."], [1845, "So, we want to calculate the price at present, price at the zero burer, right? So, we use the dividend at first burers. Divided by the required rate of return of the equity minor G, right, so here... Same right, so after N year again from year N plus. One onward is it assumed that the dividend grow at a constant rate of G%, right? OK, so we can apply."], [1871, "We can apply the Gordon Grow model. From the n + 1 years to the... Indefinite, right to infinity, right to infinity, right? So, so that, yeah, so we can we can have the value of all division after the. EN yeah. Calculate it, discount it. And. Uh, all of them sum together, yeah, and it counted back to the..."], [1898, "The end year, right? Back to the end year, yeah. So that's why we have this formula, right? Value N. Yeah, it's meant that this value is calculated at the end year. Yeah, and this value representing all the... Future dividend from the year N plus 1 to the infinity."], [1918, "This Celtic back to the and Gia. Using the Gordon role model, right? So, we have dividend at GN plus one. Divided by the rate of return required rate of return R - G, right? Oh, we have all the... And. All the value right of the discounted dividend from the year."], [1940, "And plus one to the infinite, yeah, discount it back to the EN, right? But this VN is still at GN, it's not at the year zero right at the present, so that's why when we want to discount it back to the present to plus with the... dividend, discounted dividend of the first few years, we need to discount it once again, right? So VN divided by 1 plus R power by N, right? So we can, and then plus with the discounted."], [1967, "dividend in the first few years. And when we have these sum up all together, so we have the price value here. So, that choose like role model, OK?"], [1979, "And let's put them into the example. Yeah, so you can see it more clearly, right? Yeah, so let's read the example here, yeah, and figure out how we can calculate the present value of the store. So. Here, we have the company expected. Production and business plan, yeah, from 2011, 2013, yeah."], [2014, "It's meant that we are in 2010, right? Yeah, and we have some assumption about the business into the future, yeah. So, dividend bet at the moment in 2010, 15% per year is a compound, right? Sorry, dividend, right? Yeah, and the bar value will be 10,000, right?"], [2041, "As that meant the dividend growth rate is 20% during this virus due to the company expected extraordinary profit in the first few years, right, when the company is recovering, when the economy recovers after the crisis, right? It means that we have the 20% growth rate of dividend in 2011, 2012 and 2013, right? Yeah. So we have three years of 20% growth rate, very fast, right? After the 27, 28"], [2079, "crisis, financial crisis, right? Yeah. But after 2013, things started to slow down, right? The company dividend growth rate is more stable, not growing fast anymore. So now we assume that after 2013, it's meant... Started. Starting at the 2014, right at the end of 2014, onward to the infinity, we will have the dividend growth rate at 10%."], [2116, "Yeah, 10%, yeah. So, every year after 2013, yeah, the growth rate will be 10% of dividend. And the discount rate will be 14% per year, right, 14% per year. And. So, we want to know the company evaluation in early 2011 is meant that at the end of 2010, right? At the present, we are at the end of 2010, yeah."], [2152, "So, that does it, right? And the market price at the moment will be, it is 30,000 bit number percent. And the question is, should we invest or not, right? Should we buy the stock or not? So, we need to calculate the intrinsic value, right? Compared with the 30,000 Vietnam dollars here, yeah, to get the ideas of buying and selling under stock, yeah."], [2186, "Yeah, so let's apply this into the two-state grow model we have here, right? And this is usually the thing that happened in true life, right? We have different phases of growing, yeah? So, you, you, you, you don't need necessarily to have the the two-state, you can have..."], [2212, "Three stages, 4 stages, again, it doesn't matter, right? Just grow right in the first few years, can change, grow faster, slower, again, but we need to have a stable viewer to the end, right, to the infinity, right? So, if we have that kind of setting, yeah, a pro."], [2239, "of group company again, unstable, few unstable stage, and then we have a stable stage to the end. We can using the model here for doing evaluation. OK, so. Let's do it, right? Yeah, let's do it. Yes, let me open Excel file. OK, we can do it on it, so you can easily see."], [2268, "Or you can try first, OK? To try first, and I think that you should try first, right? OK, so let's say in a... I'll let you do it in 10 minutes, okay? In 10 minutes, yeah. Of 5 minutes, again, 5 minutes, so you can get the first few. A calculation about this one, and then we we will we see how we can actually do it, OK?"], [2304, "Yeah, in 5 minutes. OK, let's see that you can view around there. And a few steps of doing to sell and to value the stock here, yeah."], [2320, "Yeah, I will stop here, and then we'll come back in 5 minutes, OK?"], [2793, "Okay, so let's get back to the... The case here, right? OK, so let's see that we are how we can actually do it. OK, unless we share the... So, just bring here, Dang. Oh, wrong one. Yeah. So, uh, if you see this, uh..."], [2848, "Valuation exercise: the first thing you want to do is to actually... drawing the timeline, right? Okay, so it's very good if we can draw a timeline and we can see. And how? The cash flow, OK, we will play out, yeah, with the with the time in the future, yeah. So there are some key years that we need to have here, right? Yeah."], [2891, "Okay, so at the moment we are here, right? 2010, we are at one, zero, right? This would be the rest. Pan. To go to the 2000. For this would be. You're at 4, right? OK. So, we now have the timeline for us. And we know that we have unstable phase. Yeah, the first stage will be unstable and grow right there."], [2937, "Grow right, right? So, G, the curve rate of the dividend, right, will be 20%. In the first three years after that. Two 1010, right? But after 2013, this will be 10%, right? This will be 10% to the end, right? To the infinity, OK? And so, basically, we have to stay up the dividend crop, right? Yeah."], [2978, "And now we can actually calculate the dividend, right? Dividend. Right. Yeah, so we have the dividend at 2010 will be 15%. Cheating the sand. Multiply with 10,000, right? Yeah. So this is dividend. For the first year, right? For the moment, right, for the present. OK, and then in one year we will have the 20% of growth rate of dividend, right? OK, so we can calculate it very easily, right? We had the dividend."], [3035, "Last year and multiply with one plus 20%, yeah. You can get the dividend on the first three-year run, OK? So, that's a dividend for 2011 equal to the 20% draw rate of the 1015 and 500 here, right? And dividend of 2012 will be 1800 multiplied with 1 + 20%. Right, yeah, so actually we we don't need to have a 20% equal here, right? We we sometime we can have the case that here is 30% is something only 15%, yeah, that's OK. It doesn't matter, right? Yeah, so in the first phase, in the unstable phase..."], [3095, "Again, the dividend can go up and down with no pattern, right? It can go up and down with no pattern, yeah. But in this case, again, we assume that it's a high growth rate for three years, for all the three years, yeah, 20%, right? So we calculate a dividend for the first three years in the future, right?"], [3130, "And then from 2014, it's only 10%, yeah? So we can also using the same way to calculate a 2014 dividend, right? Dividend of 2013, multiply with 1 plus 10%, right? And, and for... Yeah, to the end, right? To the end is getting calculated, yeah, but it doesn't matter, right? It doesn't matter because we coming to the stable, right? This will be the stable phase, right? Stable phase, yeah."], [3175, "Ten percent stable face - this will be the unstable face, right? This will be the present. OK, present, right? So, this is a model that we have, right? OK. Okay, first of all, let's calculate the... VN right the value for all the dividend. From 2014 to the Infinity, right?"], [3215, "From the 2014, we come to the stable phase again, every year the dividend will grow 10% to the infinity, and so a lot of the growth rate will be the one that we calculate, right? And we calculate all these dividend into the..."], [3240, "Infinity, yeah, and... Discounted all of them back to 2013, right? 2013. So, this is the beer. All the value of the dividend that we can have in the future. from 2014 will be discounted and sum all of them up. Yeah, to calculate that. Value at 2030, right? Yeah, so we use the garden model here, yeah, so to look at the model again."], [3289, "Say it right, Kien. BN plus 1 / r - g prime. So, it will be the dividend of 2014 divided by the... R will be look at the case again, 14%, right? Fourteen percent, so 14% -10%, right? G. Yeah, so this is the value of all the dividend. After 2014, discounted back 2013."], [3328, "OK, with the run and grow model, OK, and that's VN, right? OK, but this VN is a... Is at 4 present value. Yeah. At 2013, right? We want to have the... The present value of VN, yeah. Yeah. It's actually the 2013, right? Yeah, so we want to have the... the present value of 2013 actually. So how we do that? We will discount take this one by 1 plus 14%, right?"], [3381, "How many beaters? One, two, three, right? Three."], [3388, "Yeah, power by three. OK, so, so the present value of all the dividend after 2014, OK, will be 48,111. Get a dollar. Fine. So, this is a present value of B. Two 1013, right? OK, representing the present value of all. Dividend after. Yeah, 2020, right? Yeah, how about these dividend? Yeah, we also want to discount it, yeah, discount it, yeah."], [3429, "So, this can take value. Of present value, my present value. Kien. Of all these dividends, yeah. Be then. In first place, right, first slide, yeah. Present the name of the dividend at in the first stage is Amanda. Yeah, right, D3. OK, so how we can calculate it right? First of all, let's calculate the present value of each year divided by by the discover rate, right?"], [3475, "At 14%, right, but power by one. The same, right? Yeah, same. Yeah, the dividend is counted by 1 + 14%, power by two for the second BRS for the third BRS power by three, right? So, these are the... Present value of each dividend and of each dividend. Yeah, in the first place, yeah, and then we can sum all of them together, right? Sum all of them together."], [3515, "Yeah, and then we have the present value of all of the... Years of the first first stage, yeah, unstable stage, yeah, so we don't have any formula to calculate it quickly, right? We only have one way, yes, discounting each dividend back to the present value. Yeah, it's gonna take each."], [3545, "Minh. You be done back to the present, yeah. Yeah, and then we have the... Press value. Of the stop, right? The stop, yeah. And this present value of the stock will be equal to the sum of the two states, right? Yeah, sum of the stable state after 2013."], [3578, "And the sum of the first state in the first three years, right? Yeah, and the answer will be this number, right? Fifty-three 1000. Yeah, 102 dollars. So, this will be the present value of the stock, given the dividend that we can have in the future for the two stages. Unstable stages in the first three years after 2013, it will be 10% to the infinite and 10% grow rate into the future."], [3607, "Yeah. Okay, so hopefully that you get it right. Yeah, any questions for this one? And for answering this one, right, 13, right, 30,000 Vietnam Dung be the market price at the moment, okay? And we see that the intrinsic value, the present value is 53, 100. So it's much higher than the 30,000."], [3630, "Right, so we will. We will. Yeah. Buy the stock, right? You buy the stock, yeah, because it is undervalued at the moment, right? Underprice at the moment, yeah, so it's back in the future, in the long term, the price will go back to their, yeah, sensible value, right? Intrinsic value."], [3653, "Fifty-three, 100,000, right? OK, so that's the basic model for doing the valuation for the stock, right? So, for the common stock, OK? And this principle of valuation is applied in every valuation exercise in practice or in academic research. We still base on the discounted cut flow like this one."], [3677, "In the real life, it will be more complicated because we only not just calculate the dividend, right? We will use the free cash flow calculated from the company performance. And so we actually need to do the forecasting for the business of the company. OK, to forecast the cash flow company can generate it for the for the firm or for the investor. OK, and use that cash flow and doing the evaluation like this one. OK, and usually we can we we we also have multiple stages of cash flow. OK, we also have the."], [3713, "The unstable gas flow, yeah, and also the stable to the infinity, yeah. Okay, so that's gonna glue our first."], [3723, "Lesson today? Yes, any question from this one? I expect that I will have this exercise similar in the exam right in the midterm exam, so if you have any question now, OK, feel free to ask, OK?"], [3800, "OK, formula in cell CA. See, like, OK, OK. So, it just the discounting. Of the dividend of G 2011, yeah, back to the 2010, right? It's similarly for the other Gia. Then we sum them, sum all of them together, right? Sum all of them together. OK, so we have the sum up all discounted dividend."], [3886, "In the first place. Okay, any other questions? Uh, see, okay, I see. Nothing is the same. Ohh, I see, then."], [3929, "So, this is a golden grow model, yeah, apply for the dividend from 2014. And we get the dividend. In the North plus one, right? North plus one, and here 2013, so North plus one in 2014, so dividend in 2014 divided by the..."], [3983, "Uh... R minor G, right? So that will be the discounting. Value of all the all the dividend from 2014 to the infinity, and they are all discounted back to 2013. And. But this is the value only in the 2013, right? Okay, so we need to... Dang. The discounting this value back to 2010, right? So we do it one more discounting."], [4076, "Yeah, get this value discounted. It back to 2010, back to the risal, yeah."], [4098, "Okay, yeah, so."], [4169, "I have another one for you, okay? So the second part of this class will be about the multiple choice questions as a review, right? You will have the question to review all of the knowledge that you have learned so far, yeah, from... From the very first class to the yesterday today class, right? OK, so we all learn about the key financial markets, right? And instruments in that instrument, right? So let's answer some of the multiple chart questions related to these."], [4206, "To review the knowledge that we have, OK? So, let me... Open the. Question here, OK. Okay, let me show you this. Okay, so you can join in this one, right, using the QR code here."], [4228, "So, I need the quiz here. OK, and you have 20 questions to answer. And you can do it by yourself, OK, and we can go through it, OK, in the next class, and... So, if you have joined, yeah, let's say who will the one to win the quiz here, yeah, so we will do it in a..."], [4255, "It's about... Twenty minutes, OK? Twenty minutes until... A fine, right? A fine. A7, A7. And who have the highest score, then we will get the bonus boy game. Let's see, we get it. No, I-7K to I-7, we will stop the. The assignment here to see who had the highest high score."], [4289, "But the key thing is, you, you, you have a chance to practice, yeah, to see."], [4298, "what are some of the multiple choices you can have in the mid-term exam and review your knowledge. So let's do it."], [5278, "Okay, so I think that all of you have finished, right? Yeah. Yeah, so we have the winner of this. This will be. Miss Lin, right? Well, I think Lin, yeah, so congratulations, and if some of you have 20 / 20. Canh. A lot of you have been doing a very good job. Yeah, so I think that we're going to go through all the questions in next class, so we can have a review and we sum up the question require a little bit of calculation."], [5333, "All right. Yeah. So next class, it will be easier for us to explain it to you. Yeah. Yeah, so I think that's it for today. Guess we're gonna meet you. Next week, and... Please, if you have any questions about the... big-term exam or anything related to the topic."], [5370, "that you need to choose for the... The final exam, OK? Next week, we will have time for that, OK? So, please... Try to sync up some of the topic for your final exam, and we're gonna... Well, not discuss, and say that if you can follow. The topic or not, yeah. Okay, so thank you a lot for today, for coming today for online class. Okay, so good night and see you next week. Thank you a lot. And Mister Lin, again, thank you. Congratulations for a very good job that you have done."], [5431, "And also compared to Wang and Yang, you have also done very, very good. Well, a lot of you have 100%, and more than 80% is not right. It seems easy to you, right? Yeah, so maybe I need to make it a little bit harder. OK. Are there any questions so far for the?"], [5467, "Lesson today? We can make next week and then it's got more. Okay. Again, thank you and see you again next week."], [5483, "And we want to stop the recording now, yeah."]];
 </script>
@@ -555,7 +546,7 @@ html: `
 <li>"Đầu năm 2011" và "cuối năm 2010" là cùng một điểm. Đề hỏi giá trị đầu 2011 thì đặt cuối 2010 là t = 0.</li>
 <li>Khoản tiền ở t = 3 chia cho (1 + r)<sup>3</sup>. Số mũ luôn bằng khoảng cách từ khoản tiền đó về t = 0.</li>
 </ul>
-<p><a class="clip" data-t="2840">Nghe thầy vẽ trục thời gian (47:20)</a></p>
+<p><a class="clip" data-t="2840">Lời thầy khi vẽ trục thời gian (47:20)</a></p>
 </section>
 
 <section>
@@ -1326,7 +1317,7 @@ html: `
 <section class="hot" data-thi="Thầy nói ra thi">
 <h3>Thầy đã nói gì về đề thi</h3>
 <blockquote>"I expect that I will have this exercise similar in the exam, right, in the midterm exam."</blockquote>
-<p>Tạm dịch: thầy dự kiến đề giữa kỳ sẽ có bài tương tự bài định giá cổ phiếu 2 giai đoạn giải trên lớp. <a class="clip" data-t="3712">Nghe đoạn này (61:52)</a></p>
+<p>Tạm dịch: thầy dự kiến đề giữa kỳ sẽ có bài tương tự bài định giá cổ phiếu 2 giai đoạn giải trên lớp. <a class="clip" data-t="3712">Đọc lời thầy (61:52)</a></p>
 </section>
 
 <section>
@@ -1337,13 +1328,13 @@ html: `
 <li>Lãi suất yêu cầu của cổ đông gọi là <b>chi phí vốn chủ sở hữu</b> (<i>cost of equity</i>), ký hiệu <b>k<sub>e</sub></b>. Rủi ro càng cao, k<sub>e</sub> càng cao. Trong công thức 2 giai đoạn, slide viết là <b>r</b>; r và k<sub>e</sub> là một.</li>
 </ul>
 <p>Kết quả tính được là <b>giá trị nội tại</b> (<i>intrinsic value</i>), không phải giá thị trường. Thầy dùng nó để ra quyết định:</p>
-<div class="thi box-thi"><p class="thi-tag"><b>Câu kết luận của bài ra thi</b> So giá trị nội tại với giá thị trường, như thầy làm ở phút 60:07. <a class="clip" data-t="3607">Nghe (60:07)</a></p>
+<div class="thi box-thi"><p class="thi-tag"><b>Câu kết luận của bài ra thi</b> So giá trị nội tại với giá thị trường, như thầy làm ở phút 60:07. <a class="clip" data-t="3607">Lời thầy (60:07)</a></p>
 <div class="two">
 <div class="card good"><h4>Giá trị nội tại &gt; giá thị trường</h4><p>Cổ phiếu đang <b>bị định giá thấp</b> (<i>undervalued</i>). Nên <b>mua</b>: về dài hạn giá sẽ quay về giá trị nội tại.</p></div>
 <div class="card bad"><h4>Giá trị nội tại &lt; giá thị trường</h4><p>Cổ phiếu đang <b>bị định giá cao</b> (<i>overvalued</i>). Nên <b>bán</b> hoặc không mua.</p></div>
 </div>
 </div>
-<p><a class="clip" data-t="115">Nghe phần ý tưởng (1:55)</a></p>
+<p><a class="clip" data-t="115">Lời thầy phần ý tưởng (1:55)</a></p>
 </section>
 
 <section>
@@ -1353,7 +1344,7 @@ html: `
 <dl class="sym"><dt>P<sub>0</sub></dt><dd>giá trị hôm nay</dd><dt>D<sub>1</sub></dt><dd>cổ tức nhận cuối năm 1</dd><dt>P<sub>1</sub></dt><dd>giá bán cuối năm 1</dd><dt>k<sub>e</sub></dt><dd>lãi suất yêu cầu</dd></dl></div>
 <div class="ex"><b>Ví dụ (slide 16).</b> Cổ tức năm sau 0,16 USD, giá năm sau 60 USD, lãi chiết khấu 12%.
 <ol class="steps"><li>P<sub>0</sub> = (0,16 + 60) / 1,12 = <b>53,71 USD</b>.</li></ol></div>
-<p>Thầy nói mô hình này ít dùng ngoài đời vì nhà đầu tư, nhất là các quỹ, thường giữ cổ phiếu 2 đến 5 năm trở lên. <a class="clip" data-t="435">Nghe (7:15)</a> <a class="clip" data-t="900">Ví dụ (15:00)</a></p>
+<p>Thầy nói mô hình này ít dùng ngoài đời vì nhà đầu tư, nhất là các quỹ, thường giữ cổ phiếu 2 đến 5 năm trở lên. <a class="clip" data-t="435">Lời thầy (7:15)</a> <a class="clip" data-t="900">Ví dụ (15:00)</a></p>
 </section>
 
 <section>
@@ -1361,12 +1352,12 @@ html: `
 <p><b>Mô hình cổ tức tổng quát</b> (<i>generalized dividend valuation model</i>): giữ cổ phiếu mãi mãi, giá = tổng PV của <b>mọi</b> cổ tức tương lai:</p>
 <div class="f"><div class="fx">P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>(1 + k<sub>e</sub>)<sup>1</sup></span></span> + <span class="fr"><span>D<sub>2</sub></span><span>(1 + k<sub>e</sub>)<sup>2</sup></span></span> + <span class="fr"><span>D<sub>3</sub></span><span>(1 + k<sub>e</sub>)<sup>3</sup></span></span> + … (đến vô cùng)</div></div>
 <p>Tổng vô hạn này có thể không hội tụ. Nếu giả định cổ tức <b>tăng đều g mỗi năm mãi mãi</b>, tổng rút gọn thành <b>mô hình Gordon</b> (<i>Gordon growth model</i>):</p>
-<div class="f thi"><p class="thi-tag"><b>Dùng trong bài ra thi</b> để tính V<sub>n</sub>. Thầy nhấn mạnh tử số là cổ tức năm sau. <a class="clip" data-t="1280">Nghe (21:20)</a></p><div class="fx">P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>k<sub>e</sub> − g</span></span>  với  D<sub>1</sub> = D<sub>0</sub> × (1 + g)</div>
+<div class="f thi"><p class="thi-tag"><b>Dùng trong bài ra thi</b> để tính V<sub>n</sub>. Thầy nhấn mạnh tử số là cổ tức năm sau. <a class="clip" data-t="1280">Lời thầy (21:20)</a></p><div class="fx">P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>k<sub>e</sub> − g</span></span>  với  D<sub>1</sub> = D<sub>0</sub> × (1 + g)</div>
 <dl class="sym"><dt>D<sub>0</sub></dt><dd>cổ tức <b>vừa trả</b> (năm nay, "just paid", "paid in 2010")</dd><dt>D<sub>1</sub></dt><dd>cổ tức <b>năm sau</b> ("expected next year")</dd><dt>g</dt><dd>tốc độ tăng cổ tức đều mãi mãi</dd></dl></div>
 <p>Hai điều kiện để dùng được Gordon: cổ tức tăng đều <b>mãi mãi</b>, và <b>g &lt; k<sub>e</sub></b>. Thầy nói mô hình hợp với công ty lớn, ổn định, đã ở trên thị trường lâu, tăng trưởng không nhanh nhưng đều.</p>
 <div class="ex"><b>Ví dụ.</b> Vừa trả cổ tức 2 USD, tăng đều 5%, k<sub>e</sub> = 15%.
 <ol class="steps"><li>D<sub>1</sub> = 2 × 1,05 = 2,10.</li><li>P<sub>0</sub> = 2,10 / (0,15 − 0,05) = <b>21 USD</b> (khớp bảng ở Bài 7).</li></ol></div>
-<div class="trap"><b>Bẫy D<sub>0</sub> và D<sub>1</sub>.</b> Tử số luôn là cổ tức <b>năm sau</b>. Đề cho cổ tức vừa trả thì phải nhân (1 + g) trước. Đề cho "expected dividend next year" thì dùng luôn, không nhân nữa. Thầy nhắc ở phút 21: <mark class="thi">"dividend next year, not this year"</mark>. <a class="clip" data-t="1280">Nghe (21:20)</a></div>
+<div class="trap"><b>Bẫy D<sub>0</sub> và D<sub>1</sub>.</b> Tử số luôn là cổ tức <b>năm sau</b>. Đề cho cổ tức vừa trả thì phải nhân (1 + g) trước. Đề cho "expected dividend next year" thì dùng luôn, không nhân nữa. Thầy nhắc ở phút 21: <mark class="thi">"dividend next year, not this year"</mark>. <a class="clip" data-t="1280">Lời thầy (21:20)</a></div>
 <p><a class="clip" data-t="1011">Mô hình tổng quát (16:51)</a> <a class="clip" data-t="1203">Gordon (20:03)</a></p>
 </section>
 
@@ -1377,9 +1368,9 @@ html: `
 <li><b>Giai đoạn 1, không ổn định</b> (năm 1 đến năm n): cổ tức tăng tùy năm. Không có công thức tắt; chiết khấu <b>từng năm</b> rồi cộng.</li>
 <li><b>Giai đoạn 2, ổn định</b> (từ năm n + 1 trở đi): cổ tức tăng đều g mãi mãi. Dùng Gordon để gom tất cả thành một con số V<sub>n</sub>.</li>
 </ul>
-<div class="f thi"><p class="thi-tag"><b>Thầy nói ra thi</b> ở phút 61:52. Đây là slide 20, thầy chiếu và giảng ở phút 29:07. <a class="clip" data-t="1747">Nghe công thức (29:07)</a> <a class="clip" data-t="3712">Nghe câu nói ra thi (61:52)</a></p><div class="fx">P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>(1 + r)<sup>1</sup></span></span> + … + <span class="fr"><span>D<sub>n</sub></span><span>(1 + r)<sup>n</sup></span></span> + <span class="fr"><span>V<sub>n</sub></span><span>(1 + r)<sup>n</sup></span></span>   với   V<sub>n</sub> = <span class="fr"><span>D<sub>n+1</sub></span><span>r − g</span></span></div>
+<div class="f thi"><p class="thi-tag"><b>Thầy nói ra thi</b> ở phút 61:52. Đây là slide 20, thầy chiếu và giảng ở phút 29:07. <a class="clip" data-t="1747">Lời thầy về công thức (29:07)</a> <a class="clip" data-t="3712">Câu thầy nói ra thi (61:52)</a></p><div class="fx">P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>(1 + r)<sup>1</sup></span></span> + … + <span class="fr"><span>D<sub>n</sub></span><span>(1 + r)<sup>n</sup></span></span> + <span class="fr"><span>V<sub>n</sub></span><span>(1 + r)<sup>n</sup></span></span>   với   V<sub>n</sub> = <span class="fr"><span>D<sub>n+1</sub></span><span>r − g</span></span></div>
 <dl class="sym"><dt>n</dt><dd>năm cuối của giai đoạn không ổn định</dd><dt>V<sub>n</sub></dt><dd>giá trị của mọi cổ tức từ năm n + 1 trở đi, <b>tính tại cuối năm n</b> (không phải hôm nay)</dd><dt>D<sub>n+1</sub></dt><dd>cổ tức năm đầu tiên của giai đoạn ổn định</dd><dt>r</dt><dd>lãi suất yêu cầu, tức k<sub>e</sub></dd></dl></div>
-<p><mark class="thi">Vì V<sub>n</sub> đang ở năm n, phải chiết khấu <b>thêm một lần nữa</b> về hôm nay (chia (1 + r)<sup>n</sup>).</mark> Thầy nhấn mạnh điểm này. <a class="clip" data-t="1940">Nghe (32:20)</a> Thầy cũng nói có thể có 3, 4 giai đoạn, cách làm như nhau, miễn là cuối cùng có một giai đoạn ổn định đến vô cùng. <a class="clip" data-t="1579">Nghe (26:19)</a></p>
+<p><mark class="thi">Vì V<sub>n</sub> đang ở năm n, phải chiết khấu <b>thêm một lần nữa</b> về hôm nay (chia (1 + r)<sup>n</sup>).</mark> Thầy nhấn mạnh điểm này. <a class="clip" data-t="1940">Lời thầy (32:20)</a> Thầy cũng nói có thể có 3, 4 giai đoạn, cách làm như nhau, miễn là cuối cùng có một giai đoạn ổn định đến vô cùng. <a class="clip" data-t="1579">Lời thầy (26:19)</a></p>
 </section>
 
 <section class="hot" data-thi="Thầy nói đề giữa kỳ có bài tương tự">
@@ -2222,7 +2213,7 @@ window.CARDS = [
 
 </script>
 <script>
-/* Bài giảng 12/11. t, end: giây; title; sum: thầy nói gì (tiếng Việt); lesson: bài liên quan; q/a: câu tự hỏi sau khi nghe; silent: đoạn không có lời giảng. */
+/* Bài giảng 12/11. t, end: giây; title; sum: thầy nói gì (tiếng Việt); lesson: bài liên quan; q/a: câu tự hỏi sau khi đọc; silent: đoạn không có lời giảng. */
 window.CHAPTERS = [
 {t:0,end:70,ex:'Thầy nhắc tới đề thi',title:'Buổi này học gì',lesson:'dinh-gia',
 sum:['Buổi học có hai phần. Phần 1: các mô hình định giá cổ phiếu thường (common stock). Phần 2: làm trắc nghiệm ôn tập.','Thầy nói lớp sẽ thi giữa kỳ trong vài tuần, và phần trắc nghiệm giúp biết đề có thể hỏi những câu kiểu gì.']},
@@ -2542,9 +2533,6 @@ const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&
 const h=(html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild;};
 const L=window.LESSONS, Q=window.QUIZ, C=window.CARDS, G=window.GENS, CH=window.CHAPTERS, TR=window.TRANSCRIPT||[], QK=window.QUICK;
 const {fmt}=window.FMT;
-const VIDEO='../Financial market _ Institution-20261112_183649-Meeting Recording.mp4';
-const AUDIO='3. Nghe lại bài giảng ngày 12 tháng 11.m4a';
-const FOLDER='Ôn thi FMI (bắt đầu ở đây)';
 
 /* ---------- Biểu tượng (SVG, không phụ thuộc font) ---------- */
 const sv=(p,fill)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${fill?' style="fill:currentColor;stroke:none"':''}>${p}</svg>`;
@@ -2552,11 +2540,10 @@ const I={
   home:sv('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
   book:sv('<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/>'),
   target:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>'),
-  phones:sv('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),
+  note:sv('<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/>'),
   search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
   play:sv('<path d="M7 4l13 8-13 8z"/>',1), pause:sv('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',1),
   x:sv('<path d="M6 6l12 12M18 6L6 18"/>'), check:sv('<path d="M4 12.5l5 5L20 6.5"/>'),
-  speaker:sv('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),
   moon:sv('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
   sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   left:sv('<path d="M15 5l-7 7 7 7"/>'), right:sv('<path d="M9 5l7 7-7 7"/>'),
@@ -2584,7 +2571,7 @@ const span=(a,b)=>mmss(a)+' đến '+mmss(b);
 
 /* ---------- Lưu tiến độ ---------- */
 const KEY='fmi-on-thi-v2';
-const DEF={cards:{},quiz:{},read:{},readOn:{},gen:{},newDay:{d:0,n:0},last:null,set:{vi:true,newPerDay:10,rate:1,theme:'',audioOnly:false,skipSilent:true,follow:true}};
+const DEF={cards:{},quiz:{},read:{},readOn:{},gen:{},newDay:{d:0,n:0},last:null,set:{vi:true,newPerDay:10,theme:''}};
 let S=load();
 function load(){let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
   const o=Object.assign({},JSON.parse(JSON.stringify(DEF)),s);o.set=Object.assign({},DEF.set,s.set||{});return o;}
@@ -2602,44 +2589,9 @@ function arm(b,label,fn){b.onclick=()=>{
 function applyTheme(){const t=S.set.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
   const b=$('#theme');if(b){b.innerHTML=t==='dark'?I.sun:I.moon;b.title=t==='dark'?'Chuyển sang nền sáng':'Chuyển sang nền tối';}}
 
-/* ---------- Đọc to (Web Speech) ---------- */
-const TTS=(()=>{
-  const ok='speechSynthesis' in window; let voices=[],q=[],i=0,token=0,paused=false,code='vi';
-  const bar=()=>$('#tts');
-  function load(){if(ok)voices=speechSynthesis.getVoices();}
-  if(ok){load();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',load);else speechSynthesis.onvoiceschanged=load;}
-  const norm=l=>(l||'').replace('_','-').toLowerCase();
-  function voice(c){const vs=voices.filter(v=>norm(v.lang).startsWith(c));return vs.find(v=>/natural|online/i.test(v.name))||vs[0]||null;}
-  function chunks(t){const out=[];t.split(/\n+/).forEach(line=>{line=line.replace(/\s+/g,' ').trim();if(!line)return;
-    line.split(/(?<=[.!?;:])\s+/).forEach(p=>{while(p.length>190){let k=p.lastIndexOf(', ',190);if(k<60)k=p.lastIndexOf(' ',190);if(k<60)k=190;out.push(p.slice(0,k+1));p=p.slice(k+1).trim();}if(p)out.push(p);});});return out;}
-  function show(msg,playing){const b=bar();b.hidden=false;b.classList.toggle('msg',!playing);$('.now',b).textContent=msg;$('#tts-pp',b).hidden=!playing;$('#tts-rate',b).hidden=!playing;}
-  function speak(text,c,retry){
-    if(!ok){show('Trình duyệt này không đọc to được. Hãy mở file bằng Microsoft Edge hoặc Chrome.',false);return;}
-    stop(); code=c||'vi';
-    if(!voices.length&&!retry){load();setTimeout(()=>speak(text,c,true),700);return;}
-    if(code==='vi'&&!voice('vi')){show('Máy chưa có giọng đọc tiếng Việt. Cách nhanh nhất là mở file này bằng Microsoft Edge, trong đó có sẵn giọng HoaiMy và NamMinh. Hoặc vào Settings của Windows, chọn Time & language, rồi Speech, bấm Add voices và chọn Vietnamese.',false);return;}
-    if(code==='en'&&!voice('en')){show('Máy chưa có giọng đọc tiếng Anh. Mở file này bằng Microsoft Edge hoặc Chrome để có sẵn giọng đọc.',false);return;}
-    q=chunks(text);i=0;paused=false;const my=++token;show(q[0]||'',true);$('#tts-pp').innerHTML=I.pause;next(my);}
-  function next(my){if(my!==token)return;if(i>=q.length){stop();return;}
-    const u=new SpeechSynthesisUtterance(q[i]);const v=voice(code);if(v){u.voice=v;u.lang=v.lang;}else u.lang=code==='vi'?'vi-VN':'en-US';
-    u.rate=+S.set.rate||1;u.onend=()=>{if(my!==token)return;i++;next(my);};
-    u.onerror=e=>{if(my!==token||e.error==='interrupted'||e.error==='canceled')return;i++;next(my);};
-    $('#tts .now').textContent=q[i];speechSynthesis.speak(u);}
-  function stop(){token++;if(ok)speechSynthesis.cancel();const b=bar();if(b)b.hidden=true;}
-  function toggle(){if(!ok)return;if(paused){speechSynthesis.resume();paused=false;$('#tts-pp').innerHTML=I.pause;}else{speechSynthesis.pause();paused=true;$('#tts-pp').innerHTML=I.play;}}
-  return {speak,stop,toggle};
-})();
-function speakable(el){
-  const c=el.cloneNode(true);
-  $$('table,.scroll,.tl,.rate,a.clip,.say,section.self,details,.noread',c).forEach(x=>x.replaceWith(document.createTextNode(' ')));
-  $$('.fx',c).forEach(x=>x.replaceWith(document.createTextNode('(Công thức trên màn hình.) ')));
-  const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;top:0;width:640px';box.appendChild(c);document.body.appendChild(box);
-  const t=box.innerText;box.remove();return t;
-}
-
 /* ---------- Khung trang ---------- */
 const NAV=[['','Trang chính','home',['']],['bai','Bài học','book',['bai','bai-n']],['luyen-tap','Luyện tập','target',['luyen-tap','the-nho','trac-nghiem','bai-tap','thi-thu']],
-  ['bai-giang','Bài giảng','phones',['bai-giang']],['cong-thuc','Tra cứu','search',['cong-thuc','tu-dien','trong-tam']]];
+  ['bai-giang','Bài giảng','note',['bai-giang']],['cong-thuc','Tra cứu','search',['cong-thuc','tu-dien','trong-tam']]];
 const PRACTICE=[['the-nho','Thẻ nhớ','cards'],['trac-nghiem','Trắc nghiệm','quiz'],['bai-tap','Bài tập tính','calc'],['thi-thu','Thi thử','clock']];
 const REF=[['trong-tam','Trọng tâm thi','star'],['cong-thuc','Công thức','sigma'],['tu-dien','Từ điển','dict']];
 const subnav=(items,cur)=>`<nav class="subnav noprint" aria-label="Mục con">${items.map(([k,t])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
@@ -2647,7 +2599,7 @@ const subnav=(items,cur)=>`<nav class="subnav noprint" aria-label="Mục con">${
 L.forEach(l=>{l.html=l.html.replace(/<p class="mem">([\s\S]*?)<\/p>/g,'<p class="mem"><span>$1</span></p>');});
 let cleanup=null;
 function route(){
-  TTS.stop(); if(cleanup){cleanup();cleanup=null;}
+  if(cleanup){cleanup();cleanup=null;}
   const parts=decodeURIComponent(location.hash.replace(/^#/,'')).split('/');
   const p=parts[0]||'';
   const main=$('#app'); main.className=''; main.innerHTML='';
@@ -2806,7 +2758,7 @@ function home(m){
   <p class="lead">Phút 61:52 buổi 12/11, thầy nói: <i lang="en">"I expect that I will have this exercise similar in the exam"</i>. Phần trắc nghiệm thì hỏi mọi bài đã học.</p>
   <div class="f"><div class="fx">${FX2}</div><div class="fx">${FXV}</div></div>
   <p class="also">Kết luận: giá trị nội tại lớn hơn giá thị trường thì cổ phiếu bị định giá thấp, nên mua.</p>
-  <div class="row"><a class="btn primary" href="#trong-tam">Xem trọng tâm thi${I.right}</a><a class="btn" href="#bai-tap/two">Làm một bài hai giai đoạn</a><a class="btn" href="#bai-giang/3712">Nghe thầy nói</a></div>
+  <div class="row"><a class="btn primary" href="#trong-tam">Xem trọng tâm thi${I.right}</a><a class="btn" href="#bai-tap/two">Làm một bài hai giai đoạn</a><a class="btn" href="#bai-giang/3712">Đọc lời thầy nói</a></div>
   </section>
 
   <section class="planbox">
@@ -2842,7 +2794,7 @@ function home(m){
 
 /* ---------- Danh sách bài ---------- */
 function lessonList(m){
-  m.innerHTML=`<header class="band head"><h1>Bài học</h1><p class="lead">Học theo thứ tự. Bài nào cũng mở bằng "Đề hỏi gì ở bài này" và "Nhớ nhanh", có nút Nghe ở từng mục, câu tự kiểm tra ở cuối, rồi chỉ sẵn bước tiếp theo.</p></header>
+  m.innerHTML=`<header class="band head"><h1>Bài học</h1><p class="lead">Học theo thứ tự. Bài nào cũng mở bằng "Đề hỏi gì ở bài này" và "Nhớ nhanh", có câu tự kiểm tra ở cuối, rồi chỉ sẵn bước tiếp theo.</p></header>
   <ol class="contents">${L.map(l=>{const done=!!S.read[l.id],cur=S.last&&S.last.no===l.no&&!done;
     return `<li><a href="#bai-${l.no}${cur?'/tiep':''}"><span class="n">${l.no}</span><span class="t"><b>${esc(l.title)}</b><small>${esc(l.goal)}</small></span><span class="s"><span>${l.mins} phút</span>${l.exam?'<span class="tag hot">Ra thi</span>':''}${done?`<span class="tag ok">${I.check}Đã học</span>`:cur?'<span class="tag now">Đang đọc</span>':''}</span></a></li>`;}).join('')}</ol>`;
 }
@@ -2862,7 +2814,7 @@ function lessonView(m,no,arg){
   m.innerHTML=`<div class="readbar noprint"><i></i></div>
   <header class="band head"><p class="meta"><a href="#bai">Bài học</a> / Bài ${no} trên ${L.length}, đọc khoảng ${l.mins} phút.${l.exam?' <span class="tag hot">Bài trọng tâm thi</span>':''}</p>
   <h1>${esc(l.title)}</h1><p class="lead"><b>Học xong bạn sẽ:</b> ${esc(l.goal)}</p><p class="mini" style="color:inherit;margin:.2em 0 .9em">Nguồn: ${esc(l.src)}</p>
-  <div class="row noprint"><button class="btn primary" id="say-all">${I.speaker}Nghe cả bài</button><a class="btn" href="#trac-nghiem/${no}">Trắc nghiệm bài này</a></div></header>
+  <div class="row noprint"><a class="btn" href="#trac-nghiem/${no}">Trắc nghiệm bài này</a></div></header>
   <div class="where noprint" id="where" hidden><span id="wh"></span><button class="btn small" type="button" id="wtoc">Mục lục</button></div>
   <nav class="toc-l noprint" aria-label="Các mục trong bài"><b>Trong bài này</b><ol id="toc"></ol></nav>
   <div class="asks"><b class="who">Đề hỏi gì ở bài này</b>${l.asksNote?`<p class="mini">${l.asksNote}</p>`:''}<ul>${l.asks.map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -2877,10 +2829,7 @@ function lessonView(m,no,arg){
   const pre=$('#pre',m); if(pre) qs.slice(0,2).forEach((q,i)=>pre.appendChild(qCard(q,{num:'Câu '+(i+1),record:false})));
   const toc=$('#toc',m);
   $$('#lc section',m).forEach((sec,i)=>{const h3=$('h3',sec);if(!h3)return;sec.id='muc-'+(i+1);
-    const name=h3.textContent.trim();const li=h(`<li><button type="button">${esc(name)}</button></li>`);$('button',li).onclick=()=>sec.scrollIntoView({behavior:'smooth',block:'start'});toc.appendChild(li);
-    if(sec.classList.contains('self'))return;
-    const b=h(`<button class="say" type="button" title="Đọc to mục này">${I.speaker}Nghe</button>`);b.onclick=()=>TTS.speak(speakable(sec),'vi');h3.appendChild(b);});
-  $('#say-all',m).onclick=()=>TTS.speak($('.asks',m).innerText+'\n'+$('.quick',m).innerText+'\n'+speakable($('#lc',m)),'vi');
+    const name=h3.textContent.trim();const li=h(`<li><button type="button">${esc(name)}</button></li>`);$('button',li).onclick=()=>sec.scrollIntoView({behavior:'smooth',block:'start'});toc.appendChild(li);});
   const lastL=S.last&&lessonByNo(S.last.no), own=!S.read[l.id]||!lastL||lastL.no===no||!!S.read[lastL.id];
   const mk=$('#mark',m), an=$('#an',m);
   const paint=()=>{mk.innerHTML=S.read[l.id]?`${I.check}Đã học xong, bấm để bỏ`:'Đánh dấu đã học xong';};paint();
@@ -2934,7 +2883,7 @@ const FX2=`P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>(1 +
 const FXV=`V<sub>n</sub> = <span class="fr"><span>D<sub>n+1</sub></span><span>r − g</span></span>`;
 const FXG=`P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>k<sub>e</sub> − g</span></span>  với  D<sub>1</sub> = D<sub>0</sub> × (1 + g)`;
 const FX1=`P<sub>0</sub> = <span class="fr"><span>D<sub>1</sub></span><span>1 + k<sub>e</sub></span></span> + <span class="fr"><span>P<sub>1</sub></span><span>1 + k<sub>e</sub></span></span>`;
-const clipA=(t,lab)=>`<a class="clip" data-t="${t}">${lab||'Nghe'}</a>`;
+const clipA=(t,lab)=>`<a class="clip" data-t="${t}">${lab||'Lời thầy'}</a>`;
 function focusBody(print){
   return `<p>Soạn từ bản ghi buổi 12/11 (1 giờ 31 phút) và màn hình thầy chiếu lúc giảng. Trong cả web và file PDF, <mark class="thi">nền xanh da trời</mark> đánh dấu chỗ thầy nói về đề thi, hoặc phần thầy giảng để làm bài thầy nói sẽ ra thi.</p>
   <h2>Thầy nói gì về đề thi</h2>
@@ -2973,12 +2922,12 @@ function focusBody(print){
   <h2>Bốn chỗ thầy nhắc đi nhắc lại</h2>
   <ul class="said">
   <li><mark class="thi">Tử số Gordon là cổ tức năm sau</mark>, không phải cổ tức hiện tại: <i lang="en">"dividend next year, not this year"</i>. Phút 21:20. ${clipA(1280)}</li>
-  <li><mark class="thi">V<sub>n</sub> dùng D<sub>n+1</sub></mark>. Trong bài mẫu, V<sub>3</sub> dùng D<sub>4</sub> là cổ tức năm 2014. Phút 31:58, nhắc lại khi trả lời câu hỏi ở phút 65:29. ${clipA(1918,'Nghe (31:58)')} ${clipA(3929,'Nghe (65:29)')}</li>
-  <li><mark class="thi">V<sub>n</sub> đang ở cuối năm n</mark>, phải chia thêm (1 + r)<sup>n</sup> để về hôm nay rồi mới cộng. Phút 32:20, nhắc lại ở phút 66:23. ${clipA(1940,'Nghe (32:20)')} ${clipA(3983,'Nghe (66:23)')}</li>
-  <li><mark class="thi">Giai đoạn 1 không có công thức tắt</mark>: chiết khấu từng cổ tức rồi cộng. Phút 27:37 và 58:35. ${clipA(1657,'Nghe (27:37)')} ${clipA(3515,'Nghe (58:35)')}</li>
+  <li><mark class="thi">V<sub>n</sub> dùng D<sub>n+1</sub></mark>. Trong bài mẫu, V<sub>3</sub> dùng D<sub>4</sub> là cổ tức năm 2014. Phút 31:58, nhắc lại khi trả lời câu hỏi ở phút 65:29. ${clipA(1918,'Lời thầy (31:58)')} ${clipA(3929,'Lời thầy (65:29)')}</li>
+  <li><mark class="thi">V<sub>n</sub> đang ở cuối năm n</mark>, phải chia thêm (1 + r)<sup>n</sup> để về hôm nay rồi mới cộng. Phút 32:20, nhắc lại ở phút 66:23. ${clipA(1940,'Lời thầy (32:20)')} ${clipA(3983,'Lời thầy (66:23)')}</li>
+  <li><mark class="thi">Giai đoạn 1 không có công thức tắt</mark>: chiết khấu từng cổ tức rồi cộng. Phút 27:37 và 58:35. ${clipA(1657,'Lời thầy (27:37)')} ${clipA(3515,'Lời thầy (58:35)')}</li>
   </ul>
   ${print?'':`<h2>Luyện ngay</h2>
-  <div class="row"><a class="btn primary" href="#bai-tap/two">Làm một bài hai giai đoạn${I.right}</a><a class="btn" href="#trac-nghiem/8">Trắc nghiệm Bài 8</a><a class="btn" href="#bai-8">Đọc Bài 8</a><a class="btn" href="#bai-giang/2795">Nghe thầy chữa bài (46:35)</a></div>
+  <div class="row"><a class="btn primary" href="#bai-tap/two">Làm một bài hai giai đoạn${I.right}</a><a class="btn" href="#trac-nghiem/8">Trắc nghiệm Bài 8</a><a class="btn" href="#bai-8">Đọc Bài 8</a><a class="btn" href="#bai-giang/2795">Đọc lời thầy chữa bài (46:35)</a></div>
   <p class="mini">Bài tập hai giai đoạn trên web đổi số liệu mỗi lần làm, nên làm nhiều lần đến khi không còn sai ở bốn chỗ trên.</p>`}`;
 }
 function focusView(m){
@@ -3203,68 +3152,53 @@ function mockView(m){
   };
 }
 
-/* ---------- Nghe bài giảng ---------- */
+/* ---------- Đọc lại bài giảng ---------- */
 function lectureView(m,arg){
   m.className='wide';
   const chapOf=t=>{let k=0;CH.forEach((c,i)=>{if(t>=c.t)k=i;});return k;};
   const from=S.from&&lessonByNo(S.from);
-  m.innerHTML=`<header class="band head">${from?`<div class="row" style="margin-bottom:10px"><a class="btn small" href="#bai-${from.no}/tiep" id="bk">${I.back}Quay lại Bài ${from.no}, đúng chỗ đang đọc</a></div>`:''}<h1>Nghe lại bài giảng 12/11</h1>
-  <p class="lead">Định giá cổ phiếu (phút 0 đến 69) và trắc nghiệm ôn tập (phút 69 đến 91). Bấm mốc thời gian để nghe đúng đoạn đó; bấm Nghe tóm tắt để nghe bản tiếng Việt.</p><p class="legend"><mark class="thi">Nền xanh da trời</mark> là đoạn thầy nói về đề thi hoặc giảng phần dùng trong bài ra thi. Xem gọn ở trang <a href="#trong-tam">Trọng tâm thi</a>.</p></header>
-  <div class="lec"><div class="player"><video id="vd" controls preload="metadata" playsinline></video>
-  <div class="row" style="margin-top:8px"><label class="inline">Tốc độ <select id="sp">${[0.75,1,1.25,1.5,1.75,2].map(v=>`<option value="${v}"${v===1?' selected':''}>${String(v).replace('.',',')} lần</option>`).join('')}</select></label>
-  <label class="inline"><input type="checkbox" id="ao" ${S.set.audioOnly?'checked':''}> Chỉ âm thanh (nhẹ hơn)</label>
-  <label class="inline"><input type="checkbox" id="ss" ${S.set.skipSilent?'checked':''}> Bỏ qua đoạn im lặng</label></div>
-  <p id="msg" class="notice" hidden></p>
-  <p class="muted" style="font-size:.86rem;margin-bottom:0">Đang ở: <b id="cur">chưa phát</b></p></div>
-  <div><div class="subnav" role="tablist"><a href="javascript:void 0" id="t1" role="tab" aria-current="page">Thầy nói gì (tóm tắt)</a><a href="javascript:void 0" id="t2" role="tab">Lời thầy (bản ghi gốc)</a></div>
-  <div id="p1">${CH.map((c,i)=>`<div class="chap${c.silent?' silent':''}${c.ex?' thi':''}" data-i="${i}"><h3><button class="tm" data-t="${c.t}">${span(c.t,c.end)}</button> ${c.title}</h3>${c.ex?`<p class="thi-tag"><b>${c.ex}</b></p>`:''}<ul>${c.sum.map(s=>`<li>${s}</li>`).join('')}</ul>
-    ${c.silent?'':`<div class="row"><button class="btn small" data-say="${i}">${I.speaker}Nghe tóm tắt</button>${c.lesson?`<a class="btn small" href="#bai-${L.find(l=>l.id===c.lesson).no}">Mở Bài ${L.find(l=>l.id===c.lesson).no}</a>`:''}</div>`}
+  m.innerHTML=`<header class="band head">${from?`<div class="row" style="margin-bottom:10px"><a class="btn small" href="#bai-${from.no}/tiep" id="bk">${I.back}Quay lại Bài ${from.no}, đúng chỗ đang đọc</a></div>`:''}<h1>Đọc lại bài giảng 12/11</h1>
+  <p class="lead">Định giá cổ phiếu (phút 0 đến 69) và trắc nghiệm ôn tập (phút 69 đến 91). Mỗi đoạn có tóm tắt tiếng Việt. Bấm mốc thời gian để mở đúng chỗ đó trong lời thầy.</p><p class="legend"><mark class="thi">Nền xanh da trời</mark> là đoạn thầy nói về đề thi hoặc giảng phần dùng trong bài ra thi. Xem gọn ở trang <a href="#trong-tam">Trọng tâm thi</a>.</p></header>
+  <div class="subnav lectabs" role="tablist"><a href="javascript:void 0" id="t1" role="tab" aria-current="page">Tóm tắt</a><a href="javascript:void 0" id="t2" role="tab">Lời thầy (bản gốc)</a></div>
+  <div class="lec" data-tab="1">
+  <div id="p1">${CH.map((c,i)=>`<div class="chap${c.silent?' silent':''}${c.ex?' thi':''}" data-i="${i}"><h3><button class="tm" type="button" data-t="${c.t}" title="Mở lời thầy ở đoạn này">${span(c.t,c.end)}</button> ${c.title}</h3>${c.ex?`<p class="thi-tag"><b>${c.ex}</b></p>`:''}<ul>${c.sum.map(s=>`<li>${s}</li>`).join('')}</ul>
+    ${c.silent?'':`<div class="row"><button class="btn small" type="button" data-go="${c.t}">Đọc lời thầy đoạn này</button>${c.lesson?`<a class="btn small" href="#bai-${L.find(l=>l.id===c.lesson).no}">Mở Bài ${L.find(l=>l.id===c.lesson).no}</a>`:''}</div>`}
     ${c.q?`<details class="chk"><summary>Tự hỏi: ${c.q}</summary><p>${c.a}</p></details>`:''}</div>`).join('')}</div>
-  <div id="p2" hidden><p class="notice">Bản ghi tự động của Microsoft Teams, giữ nguyên lời thầy (tiếng Anh, xen vài câu tiếng Việt). Máy nhận dạng sai nhiều chỗ, ví dụ "Gordon Girls Model" và "garden growth" thật ra là <i lang="en">Gordon Growth Model</i>; "Tuesday girl model" là <i lang="en">two-stage growth model</i>. Mốc thời gian là ước lượng, có thể lệch khoảng 30 giây.</p>
-  <div class="row" style="margin:8px 0"><input type="search" id="qf" placeholder="Tìm trong lời thầy, ví dụ: Gordon, exam, timeline" style="flex:1"><label class="inline"><input type="checkbox" id="fo" ${S.set.follow?'checked':''}> Tự cuộn theo lời</label></div><p id="qc" class="muted" style="font-size:.86rem;margin:0"></p>
-  <div class="tr" id="tr"></div></div></div></div>`;
+  <div id="p2"><p class="notice">Bản ghi tự động của Microsoft Teams, giữ nguyên lời thầy (tiếng Anh, xen vài câu tiếng Việt). Máy ghi sai vài chỗ: "Gordon Girls Model" và "garden growth" là <i lang="en">Gordon Growth Model</i>; "Tuesday girl model" là <i lang="en">two-stage growth model</i>.</p>
+  <input type="search" id="qf" placeholder="Tìm trong lời thầy, ví dụ: Gordon, exam, timeline" style="width:100%;margin:8px 0 4px"><p id="qc" class="muted" style="font-size:.86rem;margin:0"></p>
+  <div class="tr" id="tr"></div></div></div>`;
   const bk=$('#bk',m);if(bk)bk.onclick=()=>{S.from=null;save();};
-  const tr=$('#tr',m);let lastC=-1;
+  const tr=$('#tr',m), lec=$('.lec',m), qf=$('#qf',m), narrow=matchMedia('(max-width:860px)');
   CH.forEach(c=>{const ps=TR.filter(x=>x[0]>=c.t&&x[0]<c.end);if(!ps.length)return;tr.appendChild(h(`<h4><b>${mmss(c.t)}</b> ${c.title}</h4>`));ps.forEach(x=>{tr.appendChild(h(`<p data-t="${x[0]}" lang="en"${(window.EXT||[]).includes(x[0])?' class="thi"':''}><b>${mmss(x[0])}</b><span>${esc(x[1])}</span></p>`));});});
   const ps=$$('p[data-t]',tr);
-  const v=$('#vd',m), msg=$('#msg',m);
-  let pending=arg?+arg:null, dead=false;
-  function setSrc(audio){const t=v.currentTime||0;v.classList.toggle('audio',audio);v.src=encodeURI(audio?AUDIO:VIDEO);if(t&&pending==null)pending=t;}
-  v.addEventListener('error',()=>{if(dead)return;if(!v.classList.contains('audio')){msg.hidden=false;msg.textContent='Không mở được file video bài giảng ở thư mục cha, nên trang đã chuyển sang file âm thanh.';setSrc(true);}
-    else{msg.hidden=false;msg.innerHTML='Không tìm thấy file ghi âm. Hãy mở trang này từ thư mục "'+esc(FOLDER)+'" trên máy, nơi có file <b>'+esc(AUDIO)+'</b>. Phần tóm tắt và bản ghi vẫn dùng được.';}});
-  v.addEventListener('loadedmetadata',()=>{if(dead)return;v.playbackRate=+$('#sp',m).value;if(pending!=null){v.currentTime=pending;const go=pending;pending=null;if(arg&&go===+arg)v.play().catch(()=>{});}});
-  setSrc(S.set.audioOnly);
-  $('#sp',m).onchange=e=>{v.playbackRate=+e.target.value;};
-  $('#ao',m).onchange=e=>{S.set.audioOnly=e.target.checked;save();const playing=!v.paused;pending=v.currentTime;setSrc(e.target.checked);if(playing)v.addEventListener('loadedmetadata',()=>v.play().catch(()=>{}),{once:true});};
-  $('#ss',m).onchange=e=>{S.set.skipSilent=e.target.checked;save();};
-  $('#fo',m).onchange=e=>{S.set.follow=e.target.checked;save();};
-  function seek(t){if(v.readyState>=1){v.currentTime=t;v.play().catch(()=>{});}else pending=t;}
-  $$('.tm',m).forEach(b=>b.onclick=()=>seek(+b.dataset.t));
-  ps.forEach(p=>p.onclick=()=>seek(+p.dataset.t));
-  $$('[data-say]',m).forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.say];v.pause();TTS.speak(plain(c.title)+'.\n'+c.sum.map(plain).join('\n'),'vi');});
-  const tab=(a)=>{$('#p1',m).hidden=a!==1;$('#p2',m).hidden=a!==2;['#t1','#t2'].forEach((s,i)=>{const x=$(s,m);if(i+1===a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});};
+  const tab=a=>{lec.dataset.tab=a;['#t1','#t2'].forEach((s,i)=>{const x=$(s,m);if(i+1===a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});};
   $('#t1',m).onclick=e=>{e.preventDefault();tab(1);};$('#t2',m).onclick=e=>{e.preventDefault();tab(2);};
-  v.addEventListener('timeupdate',()=>{if(dead)return;const t=v.currentTime;const ci=chapOf(t);const c=CH[ci];
-    if(S.set.skipSilent&&c.silent&&!v.paused&&t<c.end-2){v.currentTime=c.end;return;}
-    if(ci!==lastC){lastC=ci;$$('.chap',m).forEach((x,i)=>x.classList.toggle('now',i===ci));$('#cur',m).textContent=plain(c.title)+' (từ phút '+mmss(c.t)+')';}
-    let k=-1;ps.forEach((p,i)=>{if(+p.dataset.t<=t)k=i;});ps.forEach((p,i)=>p.classList.toggle('now',i===k));
-    if(k>=0&&S.set.follow&&!$('#p2',m).hidden){const p=ps[k];const top=p.offsetTop-tr.offsetTop;if(top<tr.scrollTop||top>tr.scrollTop+tr.clientHeight-60)tr.scrollTop=top-40;}});
-  $('#qf',m).oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+  function search(){const q=qf.value.trim().toLowerCase();let n=0;
     ps.forEach(p=>{const s=$('span',p);const txt=s.textContent;if(!q){p.hidden=false;s.innerHTML=esc(txt);return;}
       const i=txt.toLowerCase().indexOf(q);p.hidden=i<0;if(i>=0){n++;const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');s.innerHTML=esc(txt).replace(re,x=>'<mark>'+x+'</mark>');}});
-    $$('h4',tr).forEach(x=>x.hidden=!!q);$('#qc',m).textContent=q?`${n} đoạn có "${e.target.value.trim()}". Bấm vào đoạn để nghe.`:'';};
-  if(arg){const ci=chapOf(+arg);const el=$(`.chap[data-i="${ci}"]`,m);if(el)setTimeout(()=>el.scrollIntoView({block:'nearest'}),50);}
-  cleanup=()=>{dead=true;v.pause();v.removeAttribute('src');v.load();};
+    $$('h4',tr).forEach(x=>x.hidden=!!q);$('#qc',m).textContent=q?`${n} đoạn có "${qf.value.trim()}".`:'';}
+  qf.oninput=search;
+  function go(t,chapToo,start){
+    if(qf.value){qf.value='';search();}
+    let p=null;if(start)p=ps.find(x=>+x.dataset.t>=t);else ps.forEach(x=>{if(+x.dataset.t<=t+10)p=x;});p=p||ps[0];if(!p)return;
+    ps.forEach(x=>x.classList.toggle('now',x===p));
+    const ci=chapOf(t);$$('.chap',m).forEach((x,i)=>x.classList.toggle('now',i===ci));
+    if(narrow.matches){tab(2);p.scrollIntoView({block:'center'});}
+    else{if(chapToo){const el=$(`.chap[data-i="${ci}"]`,m);if(el)el.scrollIntoView({block:'start'});}
+      tr.scrollTop+=p.getBoundingClientRect().top-tr.getBoundingClientRect().top-56;}
+  }
+  $$('.tm',m).forEach(b=>b.onclick=()=>go(+b.dataset.t,false,true));
+  $$('[data-go]',m).forEach(b=>b.onclick=()=>go(+b.dataset.go,false,true));
+  if(arg)setTimeout(()=>go(+arg,true),60);
 }
 
 /* ---------- Từ điển ---------- */
 function glossary(m){
   const terms=C.filter(c=>c.k==='t').slice().sort((a,b)=>plain(a.f).localeCompare(plain(b.f),'en',{sensitivity:'base'}));
-  m.innerHTML=`<header class="band head tabs"><h1>Từ điển thuật ngữ</h1>${subnav(REF,'tu-dien')}</header><p>${terms.length} thuật ngữ tiếng Anh trong slide và đề thi, kèm nghĩa tiếng Việt. Gõ tiếng Anh hoặc tiếng Việt để tìm. Bấm nút loa để nghe cách đọc tiếng Anh.</p>
+  m.innerHTML=`<header class="band head tabs"><h1>Từ điển thuật ngữ</h1>${subnav(REF,'tu-dien')}</header><p>${terms.length} thuật ngữ tiếng Anh trong slide và đề thi, kèm nghĩa tiếng Việt. Gõ tiếng Anh hoặc tiếng Việt để tìm.</p>
   <input type="search" id="gq" placeholder="Ví dụ: repo, rủi ro đạo đức, YTM" style="width:100%"><p id="gn" class="muted"></p><div id="gl" class="terms"></div>`;
   const gl=$('#gl',m);
-  terms.forEach(c=>{gl.appendChild(h(`<div class="term" data-s="${esc(plain(c.f+' '+c.b+' '+(c.n||'')).toLowerCase())}"><div class="row between"><b lang="en">${c.f}</b><span class="row"><button class="btn small" data-en="${esc(plain(c.f).replace(/\(.*?\)/g,''))}" title="Nghe cách đọc" aria-label="Nghe cách đọc">${I.speaker}</button><a class="btn small" href="#bai-${c.l}">Bài ${c.l}</a></span></div><div>${c.b}</div>${c.n?`<div class="muted" style="font-size:.9rem">${c.n}</div>`:''}</div>`));});
-  $$('[data-en]',gl).forEach(b=>b.onclick=()=>TTS.speak(b.dataset.en,'en'));
+  terms.forEach(c=>{gl.appendChild(h(`<div class="term" data-s="${esc(plain(c.f+' '+c.b+' '+(c.n||'')).toLowerCase())}"><div class="row between"><b lang="en">${c.f}</b><span class="row"><a class="btn small" href="#bai-${c.l}">Bài ${c.l}</a></span></div><div>${c.b}</div>${c.n?`<div class="muted" style="font-size:.9rem">${c.n}</div>`:''}</div>`));});
   $('#gq',m).oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$('#gl > .term',m).forEach(b=>{const ok=!q||b.dataset.s.includes(q);b.hidden=!ok;if(ok)n++;});$('#gn',m).textContent=q?n+' kết quả':'';};
 }
 
@@ -3274,10 +3208,9 @@ function printView(m){
   let html=`<div class="notice noprint">Đây là bản để in hoặc lưu PDF. <button class="btn small" onclick="window.print()">In hoặc lưu PDF</button></div>
   <div class="band head"><h1>Hướng dẫn ôn giữa kỳ FMI</h1>
   <p class="lead"><b>Financial Markets &amp; Institutions</b>. Soạn lại từ đầu dựa trên slide của thầy (Mishkin Ch.1, 2, 6, 11, 12, 13; Viney Ch.2, 4) và bản ghi buổi học ngày 12/11. Riêng Bài 10 soạn từ sách Pearson Ch.15.</p></div>
-  <h2>Bộ tài liệu gồm ba file</h2>
+  <h2>Bộ tài liệu gồm hai file</h2>
   <ul><li><b>1. Hướng dẫn học FMI (đọc trước).pdf</b>, chính là file này: ${L.length} bài học, công thức, từ điển, tóm tắt bài giảng. Để đọc và in.</li>
-  <li><b>2. Web ôn tập FMI.html</b>: mở bằng Microsoft Edge hoặc Chrome. Cùng nội dung, thêm nút nghe đọc to, thẻ nhớ tự lên lịch, ${Q.length} câu trắc nghiệm có giải thích, bài tập tự đổi số, thi thử, nghe lại bài giảng theo mốc thời gian.</li>
-  <li><b>${esc(AUDIO)}</b>: âm thanh buổi học. Phụ lục C ghi thầy nói gì ở phút nào.</li></ul>
+  <li><b>2. Web ôn tập FMI.html</b>: mở bằng Microsoft Edge hoặc Chrome. Cùng nội dung, thêm thẻ nhớ tự lên lịch, ${Q.length} câu trắc nghiệm có giải thích, bài tập tự đổi số, thi thử, đọc lại lời thầy theo mốc thời gian.</li></ul>
   <h2>Đề thi có gì</h2>
   <ul><li>Trắc nghiệm hỏi mọi phần đã học, từ buổi đầu tiên đến buổi 12/11 (thầy cho làm thử 20 câu trên lớp). Mỗi bài trong file này mở bằng khung "Đề hỏi gì ở bài này".</li>
   <li>Bài tập Pearson thầy giao trên LMS là trắc nghiệm tiếng Anh, mỗi câu 4 lựa chọn và một đáp án. Năm bài đầu (Mishkin Ch.1, 2, 6, 11, 12, 13) khớp với bộ slide ôn giữa kỳ. Bài thứ sáu, Ch.15 về thị trường ngoại hối, cũng hạn trước 12/11 nhưng bộ slide không có, nên file này soạn riêng thành Bài 10 từ sách. File web có ${Q.filter(q=>q.s).length} câu bám các bài này.</li>
@@ -3295,14 +3228,14 @@ function printView(m){
   <table><thead><tr><th>Ngày</th><th>Học mới</th><th>Luyện</th></tr></thead><tbody>
   <tr><td>1</td><td>Bài 1, Bài 8</td><td>2 bài hai giai đoạn, thẻ Bài 1 và 8</td></tr><tr><td>2</td><td>Bài 2, 3, 10</td><td>Thẻ đến hạn, 10 câu trộn</td></tr>
   <tr><td>3</td><td>Bài 4, Bài 5</td><td>Thẻ đến hạn, 3 bài tập tín phiếu, 10 câu trộn</td></tr><tr><td>4</td><td>Bài 6, 7, 9</td><td>Thẻ đến hạn, bài tập trái phiếu và trả góp, 15 câu trộn</td></tr>
-  <tr><td>5</td><td>Không học mới</td><td>Thi thử trên web, làm lại câu sai, nghe lại phút 33 đến 62</td></tr></tbody></table>
+  <tr><td>5</td><td>Không học mới</td><td>Thi thử trên web, làm lại câu sai, đọc lại lời thầy phút 33 đến 62</td></tr></tbody></table>
   <h2>Mục lục</h2><ol class="toc">${L.map(l=>`<li>${esc(l.title)}</li>`).join('')}<li style="list-style:none">Phụ lục A. Bảng công thức. Phụ lục B. Từ điển. Phụ lục C. Thầy nói gì trong buổi 12/11</li></ol>`;
   L.forEach(l=>{html+=`<div class="pbreak"></div><div class="band head"><p class="meta">Bài ${l.no} trên ${L.length}, đọc khoảng ${l.mins} phút.${l.exam?' <span class="tag hot">Bài trọng tâm thi</span>':''}</p><h1>${esc(l.title)}</h1><p class="lead"><b>Học xong bạn sẽ:</b> ${esc(l.goal)}</p><p class="mini" style="color:inherit;margin:0">Nguồn: ${esc(l.src)}</p></div>
     <div class="asks"><b class="who">Đề hỏi gì ở bài này</b>${l.asksNote?`<p class="mini">${l.asksNote}</p>`:''}<ul>${l.asks.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="quick"><b>Nhớ nhanh</b><ul>${(QK[l.id]||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="lesson">${l.html}</div>`;});
   html+=`<div class="pbreak"></div><h1>Phụ lục A. Bảng công thức</h1><div id="pf"></div>
   <div class="pbreak"></div><h1>Phụ lục B. Từ điển thuật ngữ</h1><table><thead><tr><th>Tiếng Anh</th><th>Nghĩa</th><th>Bài</th></tr></thead><tbody>${terms.map(c=>`<tr><td><b>${c.f}</b></td><td>${c.b}${c.n?`<br><small>${c.n}</small>`:''}</td><td>${c.l}</td></tr>`).join('')}</tbody></table>
-  <div class="pbreak"></div><h1>Phụ lục C. Thầy nói gì trong buổi 12/11</h1><p>Mốc thời gian tính theo file "${esc(AUDIO)}". Đây là ước lượng, có thể lệch khoảng 30 giây.</p>
+  <div class="pbreak"></div><h1>Phụ lục C. Thầy nói gì trong buổi 12/11</h1><p>Mốc thời gian là phút trong buổi học, theo bản ghi Teams.</p>
   ${CH.map(c=>`<div class="chap${c.ex?' thi':''}"><h3>${c.title} <small>(${span(c.t,c.end)})</small></h3>${c.ex?`<p class="thi-tag"><b>${c.ex}</b></p>`:''}<ul>${c.sum.map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('')}`;
   m.innerHTML=html;
   $$('details',m).forEach(d=>d.open=true);
@@ -3313,9 +3246,6 @@ function printView(m){
 document.addEventListener('DOMContentLoaded',()=>{
   applyTheme();
   $('#theme').onclick=()=>{S.set.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme();};
-  $('#tts-pp').innerHTML=I.pause;$('#tts-x').innerHTML=I.x;
-  $('#tts-pp').onclick=()=>TTS.toggle();$('#tts-x').onclick=()=>TTS.stop();
-  const rt=$('#tts-rate');rt.value=String(S.set.rate||1);rt.onchange=e=>{S.set.rate=+e.target.value;save();};
   window.addEventListener('hashchange',route);route();
 });
 })();

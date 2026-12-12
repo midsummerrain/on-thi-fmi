@@ -15,5 +15,5 @@ Phần tô xanh da trời là chỗ thầy nói sẽ ra thi trong buổi 12/11: 
 
 ## Lưu ý
 
-- File ghi âm buổi học không đưa lên đây. Muốn nghe lại trên trang Bài giảng, đặt file "3. Nghe lại bài giảng ngày 12 tháng 11.m4a" cùng thư mục với index.html.
+- Trang Bài giảng chỉ để đọc: tóm tắt tiếng Việt theo từng đoạn và lời thầy theo bản ghi Teams. Bấm mốc thời gian để mở đúng đoạn lời thầy.
 - Tiến độ học (bài đã đọc, thẻ nhớ, câu sai) lưu trong trình duyệt của từng máy. Đổi máy thì dùng nút sao lưu ở Trang chính.
