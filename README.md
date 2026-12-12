@@ -7,8 +7,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, soạn l
 ## Trong repo có gì
 
 - **index.html**: web ôn tập, chính là trang ở link trên. Cũng có thể tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng.
-- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 91 trang.
-- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 90 trang.
+- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 98 trang.
+- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 93 trang.
 
 ## Web có gì
 
