@@ -561,6 +561,17 @@ p.lowtag{margin:10px 0 2px}
 .toc-l li.tg::before{content:none}
 .lk-sec .tag{margin-left:4px}
 
+/* Vòng 14: lý thuyết trắc nghiệm trên trang Trọng tâm thi */
+.two.thy{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.thy .card h3{font-size:1.02rem;margin:.35em 0 .4em}
+.thy .card h3 small{font-weight:500}
+.thy .card ul{padding-left:1.15em;margin:.2em 0 .5em}
+.thy .card li{margin:.35em 0}
+p.lowline{border:2px dashed var(--line);padding:8px 12px}
+.row.jumps{margin:10px 0 4px}
+#fb0 h2[id]{scroll-margin-top:72px}
+@media print{.thy .card{break-inside:avoid}.row.jumps{display:none}}
+
 </style>
 </head>
 <body>
@@ -2954,7 +2965,7 @@ function route(){
   if(p==='')knowHome(main);
   else if(/^bai-\d+$/.test(p))lessonView(main,+p.slice(4),parts[1]);
   else if(p==='cong-thuc')formulas(main);
-  else if(p==='trong-tam')focusView(main);
+  else if(p==='trong-tam')focusView(main,parts[1]);
   else if(p==='tu-dien')glossary(main);
   else if(p==='bai-giang')lectureView(main,parts[1]);
   else if(p==='trac-nghiem')quizView(main,parts[1],parts[2]);
@@ -3006,8 +3017,9 @@ function examBanner(){
   <p class="lead">${t(`Đề giữa kỳ thi ${EXAMDAY()}, làm trong 75 phút. Chỉ cần thuộc hai công thức dưới đây; các câu tính khác chỉ cần hiểu logic.`,`The midterm is on ${EXAMDAY()}, and lasts 75 minutes. You only need to learn the two formulas below by heart; the other calculations need only the logic.`)}</p>
   <div class="f"><p class="thi-tag"><b>${t('Mô hình Gordon','Gordon growth model')}</b> ${t('Bài 1 của đề: cổ phiếu hai giai đoạn.','Problem 1: two-stage stock valuation.')}</p><div class="fx">${FXG()}</div>${DL_GORDON()}</div>
   <div class="f"><p class="thi-tag"><b>${t('Giá trái phiếu','Bond price')}</b> ${t('Bài 2 của đề: giá mua, giá bán, lợi suất nắm giữ.','Problem 2: purchase price, sale price, holding period return.')}</p><div class="fx">${FXB}</div>${DL_BOND()}</div>
+  <p>${t('<b>Phần lý thuyết:</b> khoảng 70% câu trắc nghiệm hỏi về công cụ tài chính (thị trường tiền tệ, trái phiếu, cổ phiếu) và tổ chức tài chính (ngân hàng, quỹ tương hỗ). Các ý hay hỏi nhất được gom ở trang Trọng tâm thi.','<b>Theory:</b> about 70% of the MCQs ask about financial instruments (money market, bonds, stocks) and financial institutions (banks, mutual funds). The points asked most often are collected on the Exam focus page.')}</p>
   <p class="also">${t('Không thi: thị trường ngoại hối, ngân hàng đầu tư, bảo hiểm và quỹ hưu trí.','Not on the exam: the foreign exchange market, investment banks, insurance companies and pension funds.')}</p>
-  <div class="row"><a class="btn primary" href="#trong-tam">${t('Xem cách giải từng bước','See both problems step by step')}${I.right}</a><a class="btn" href="#thi-thu">${t('Làm 5 đề thi thử','Take the 5 mock exams')}</a></div>
+  <div class="row"><a class="btn primary" href="#trong-tam">${t('Xem cách giải từng bước','See both problems step by step')}${I.right}</a><a class="btn" href="#trong-tam/ly-thuyet">${t('Ý lý thuyết hay hỏi','Theory asked most often')}</a><a class="btn" href="#thi-thu">${t('Làm 5 đề thi thử','Take the 5 mock exams')}</a></div>
   </section>`;
 }
 const QUICKCALC=()=>t([
@@ -3045,17 +3057,17 @@ const PARTS=[
 /* Mức ưu tiên từng mục, theo thứ tự gốc trong bài: 1 trọng tâm, 2 nên biết, 3 ít khả năng ra thi.
    Trọng tâm là hai bài tính trong đề, phần nền của chúng và các câu tính nhanh trong trắc nghiệm (bảng cân đối ngân hàng, NAV, income gap, duration gap).
    Ít khả năng ra là phần buổi ôn tập trước thi không nhắc tới và nằm ngoài lõi công cụ, tổ chức tài chính. */
-const PRI={1:[1,1,1,1,1,2],2:[2,2,2,2,2,3],3:[2,2,2,2,2,2],4:[2,2,2,2,3,3],5:[2,2,2,2,2,2,2,2,3],6:[2,1,3,1,1,2,3],7:[2,2,2,2,3],8:[1,1,1,1,1,1,1,1,3],
-  9:[2,3,3,3,3,3],10:[1,1,1,1,1,2,1,2,3,1],11:[1,3,1,1,2,1,3,2,3,2],12:[1,2,2,1,1,1,1,3]};
+const PRI={1:[1,1,1,1,1,2],2:[1,1,1,1,1,3],3:[1,1,1,1,1,1],4:[1,1,1,1,3,3],5:[1,2,1,1,1,1,1,2,3],6:[2,1,3,1,1,2,3],7:[1,1,2,1,3],8:[1,1,1,1,1,1,1,1,3],
+  9:[2,3,3,3,3,3],10:[1,1,1,1,1,2,1,2,3,1],11:[1,3,1,1,2,1,3,2,3,2],12:[1,1,1,1,1,1,1,3]};
 const priOf=(no,k)=>(PRI[no]||[])[k-1]||2;
 const reord=no=>(PRI[no]||[]).some((p,i,a)=>i&&p<a[i-1]);
 const PGROUPS=[
   {ls:[1,6,8],t:1,vi:['Hai bài tính trong đề','Bài 8 (định giá cổ phiếu hai giai đoạn) và Bài 6 (trái phiếu mua rồi bán, lợi suất nắm giữ) là hai bài tính chắc chắn có trong đề. Bài 1 là phép chiết khấu mà cả hai bài đều dùng, nên đọc trước.'],
     en:['The two exam problems','Chapter 8 (two-stage stock valuation) and Chapter 6 (a bond bought then sold, with its holding period return) are the two problems certain to be on the exam. Chapter 1 is the discounting both of them use, so read it first.']},
-  {ls:[10,11,12],t:1,vi:['Câu tính nhanh trong trắc nghiệm','Ngân hàng, quỹ tương hỗ và quản lý rủi ro: trắc nghiệm có thể hỏi vài câu tính nhanh ở đây (xếp khoản mục vào tài sản hay nợ, NAV, income gap, duration gap). Chỉ cần hiểu logic, không cần thuộc thêm công thức.'],
-    en:['Quick calculations in the MCQs','Banks, mutual funds and risk management: the MCQs may include a few quick calculations here (assets or liabilities on a bank balance sheet, NAV, income gap, duration gap). You need the logic, not extra formulas.']},
-  {ls:[2,3,4,5,7],t:2,vi:['Lý thuyết trong trắc nghiệm','Khoảng 70% câu trắc nghiệm là lý thuyết về các công cụ tài chính và các tổ chức tài chính. Phần lớn nằm ở các bài này: hệ thống tài chính, thị trường tiền tệ, nợ dài hạn và thị trường cổ phiếu.'],
-    en:['Theory in the MCQs','About 70% of the MCQs are theory on financial instruments and financial institutions. Most of it is in these chapters: the financial system, the money market, long-term debt and the stock market.']},
+  {ls:[2,3,4,5,7],t:1,vi:['Công cụ tài chính: lý thuyết trắc nghiệm','Khoảng 70% câu trắc nghiệm là lý thuyết về công cụ tài chính và tổ chức tài chính. Nhóm này là phần công cụ: hệ thống tài chính, thị trường tiền tệ, nợ dài hạn và trái phiếu, cổ phiếu. Bài 4 có thêm câu tính nhanh về tín phiếu. Các ý hay hỏi nhất được gom ở trang Trọng tâm thi.'],
+    en:['Financial instruments: MCQ theory','About 70% of the MCQs are theory on financial instruments and financial institutions. This group covers the instruments: the financial system, the money market, long-term debt and bonds, and stocks. Chapter 4 adds a quick Treasury bill calculation. The points asked most often are collected on the Exam focus page.']},
+  {ls:[10,11,12],t:1,vi:['Tổ chức tài chính: lý thuyết và câu tính nhanh','Ngân hàng, quỹ tương hỗ và quản lý rủi ro là phần tổ chức tài chính của câu lý thuyết. Trắc nghiệm còn có thể hỏi vài câu tính nhanh ở đây (xếp khoản mục vào tài sản hay nợ, NAV, income gap, duration gap). Chỉ cần hiểu logic, không cần thuộc thêm công thức.'],
+    en:['Financial institutions: theory and quick calculations','Banks, mutual funds and risk management are the institutions half of the theory questions. The MCQs may also include a few quick calculations here (assets or liabilities on a bank balance sheet, NAV, income gap, duration gap). You need the logic, not extra formulas.']},
   {ls:[9],t:3,vi:['Thị trường hiệu quả: đọc nếu còn thời gian','Buổi ôn tập trước thi không nhắc tới thị trường hiệu quả. Nếu còn thời gian, đọc mục đầu tiên của Bài 9 là đủ. Ở các bài khác, mục ít khả năng ra cũng được dồn xuống cuối bài và có nhãn riêng.'],
     en:['Market efficiency: read if you have time','The final review session did not cover market efficiency. If you have time, the first section of Chapter 9 is enough. In the other chapters, the less likely sections are also moved to the end and labelled.']}];
 const PRIO=()=>S.set.ord!=='seq';
@@ -3066,7 +3078,7 @@ const TIERS=()=>({1:t('Trọng tâm: học kỹ phần này trước','Key for t
 const FTIERS=()=>({1:t('Trọng tâm: công thức cho hai bài tính và các câu tính nhanh. Chỉ cần thuộc lòng công thức Gordon và công thức giá trái phiếu.','Key: formulas for the two problems and the quick MCQ calculations. Only the Gordon model and the bond price formula need learning by heart.'),2:TIERS()[2],3:t('Ít khả năng ra thi: xem nếu còn thời gian','Less likely on the exam: look at these if you have time')});
 const chipOf=no=>{const l=lessonByNo(no);if(!l)return '';if(l.exam)return `<span class="tag hot">${t('Ra thi','Exam problem')}</span>`;
   if(no===1)return `<span class="tag hot">${t('Nền cho bài tính','Basis for the problems')}</span>`;
-  const g=grpOf(no);return g===1?`<span class="tag hot">${t('Có câu tính nhanh','Quick calculations')}</span>`:g===3?`<span class="tag low">${TSHORT()[3]}</span>`:'';};
+  const g=grpOf(no);return no===4?`<span class="tag hot">${t('Có câu tính nhanh','Quick calculations')}</span>`:g===1?`<span class="tag hot">${t('Lý thuyết trắc nghiệm','MCQ theory')}</span>`:g===2?`<span class="tag hot">${t('Lý thuyết và câu tính nhanh','Theory and quick calculations')}</span>`:g===3?`<span class="tag low">${TSHORT()[3]}</span>`:'';};
 const ordSw=(a,b2)=>`<div class="ordsw noprint" role="group" aria-label="${t('Cách xếp','Order')}"><span>${t('Xếp theo:','Sort by:')}</span><button type="button" class="btn small" data-o="pri" aria-pressed="${PRIO()}">${a}</button><button type="button" class="btn small" data-o="seq" aria-pressed="${!PRIO()}">${b2}</button></div>`;
 document.addEventListener('click',e=>{const x=e.target.closest('.ordsw button');if(!x||(x.dataset.o==='seq')===!PRIO())return;S.set.ord=x.dataset.o;save();const y=scrollY;route();scrollTo(0,y);});
 /* Gắn mức ưu tiên cho từng mục của một bài; ở chế độ ưu tiên, xếp mục trọng tâm lên đầu và mục ít khả năng ra xuống cuối, có dòng tiêu đề nhóm */
@@ -3082,10 +3094,10 @@ function arrange(box,no){
   mark.remove();
 }
 /* Mức ưu tiên từng ý trong khung Nhớ nhanh (QPRI) và Đề hỏi gì (APRI); bài không có ở đây thì giữ nguyên thứ tự */
-const QPRI={2:[2,2,2,2,2,3],4:[2,2,2,2,3,3],6:[2,2,1,1,2,1],7:[2,2,2,2,3],8:[1,1,1,1,3,1],9:[2,2,3,3,3,3],11:[1,1,1,1,1,1,3],12:[2,2,2,1,1,1]};
+const QPRI={2:[1,1,1,1,1,3],4:[1,1,1,1,3,3],6:[2,2,1,1,2,1],7:[1,1,1,1,3],8:[1,1,1,1,3,1],9:[2,2,3,3,3,3],11:[1,1,1,1,1,1,3],12:[1,1,1,1,1,1]};
 /* Phần "Thử trả lời trước khi đọc": ưu tiên câu hỏi về mục trọng tâm của bài */
 const PREQ={6:/bond|coupon|par\b|yield to maturity|YTM/i,9:/efficient market|EMH/i,10:/balance sheet|asset|liabilit|reserve|capital/i,11:/NAV|net asset value|open-end|closed-end|load/i,12:/gap|duration|rate-sensitive/i};
-const APRI={4:[2,2,2,3],6:[1,1,1,2,3],7:[2,2,2,3],8:[1,1,1,3],9:[2,3,3,3],10:[1,1,1,2],11:[1,1,1,2,3],12:[2,1,1,1,3]};
+const APRI={4:[1,1,1,3],6:[1,1,1,2,3],7:[1,1,1,3],8:[1,1,1,3],9:[2,3,3,3],10:[1,1,1,2],11:[1,1,1,2,3],12:[1,1,1,1,3]};
 function priList(items,tiers){const it=items.map((x,i)=>({x,i,p:(tiers||[])[i]||2}));if(PRIO())it.sort((a,b2)=>a.p-b2.p||a.i-b2.i);
   return it.map(o=>`<li>${o.x}${o.p===3?` <span class="tag low">${TSHORT()[3]}</span>`:''}</li>`).join('');}
 /* Danh sách công thức, xếp theo mức ưu tiên của mục chứa nó */
@@ -3203,8 +3215,23 @@ function formulas(m){
 }
 
 /* ---------- Trọng tâm thi: bài tính có trong đề, theo thứ tự làm bài ---------- */
+/* Trọng tâm thi: lý thuyết trắc nghiệm. [[...]] là chỗ dễ nhầm, tô xanh */
+const THY=[[2, "Nền tảng: thị trường và trung gian tài chính", "Foundations: markets and intermediaries", ["Tài chính trực tiếp: người cho vay mua chứng khoán của người vay. Tài chính gián tiếp: tiền đi qua trung gian như ngân hàng.", "[[Trung gian tồn tại vì ba lý do]]: chi phí giao dịch (<i>transaction costs</i>), chia sẻ rủi ro (<i>risk sharing</i>), thông tin bất cân xứng (<i>asymmetric information</i>).", "[[Lựa chọn bất lợi xảy ra trước giao dịch, rủi ro đạo đức xảy ra sau.]] Người vay liều lĩnh nhất lại muốn vay nhất: lựa chọn bất lợi. Vay tiền mở rộng nhà máy rồi đem đi đầu cơ: rủi ro đạo đức.", "Bốn cách chia thị trường: nợ / vốn chủ, sơ cấp / thứ cấp, sở giao dịch / OTC, tiền tệ / vốn. [[Tiền tệ hay vốn xét theo kỳ hạn gốc lúc phát hành]] (từ 1 năm trở xuống là thị trường tiền tệ), không theo thời gian còn lại.", "Ba nhóm trung gian: tổ chức nhận tiền gửi, tổ chức tiết kiệm theo hợp đồng, trung gian đầu tư. [[Ngân hàng thương mại là trung gian lớn nhất]], danh mục tài sản đa dạng nhất."], ["Direct finance: lenders buy the borrower's securities. Indirect finance: the money goes through an intermediary such as a bank.", "[[Intermediaries exist for three reasons]]: transaction costs, risk sharing and asymmetric information.", "[[Adverse selection happens before the transaction; moral hazard happens after.]] The riskiest borrowers are the keenest to borrow: adverse selection. Borrowing to expand a factory, then speculating with the money: moral hazard.", "Four ways to divide markets: debt / equity, primary / secondary, exchange / OTC, money / capital. [[Money or capital market depends on the original maturity at issue]] (1 year or less is the money market), not on the time remaining.", "Three groups of intermediaries: depository institutions, contractual savings institutions and investment intermediaries. [[Commercial banks are the largest intermediaries]], with the most diversified asset portfolios."]], [3, "Thị trường tiền tệ", "The money market", ["Mua bán [[giấy nợ ngắn hạn, không phải tiền mặt]]: kỳ hạn gốc ≤ 1 năm, mệnh giá lớn, rủi ro thấp, dễ bán lại, nên lợi suất thấp.", "Doanh nghiệp vào thị trường tiền tệ vì rẻ hơn đi qua ngân hàng: ngân hàng phải giữ dự trữ bắt buộc và từng bị giới hạn lãi suất tiền gửi.", "Bảy công cụ theo Mishkin: tín phiếu kho bạc, fed funds, repo, NCD, thương phiếu, banker's acceptance, Eurodollar.", "[[Repo là khoản vay ngắn hạn có bảo đảm]] (bán rồi mua lại). [[Fed funds là vay giữa các ngân hàng]], thường qua đêm, không bảo đảm.", "[[Thương phiếu]] (<i>commercial paper</i>): doanh nghiệp phát hành, không bảo đảm, tối đa 270 ngày, thị trường thứ cấp kém.", "Theo Viney: với bill, thứ tự chịu trách nhiệm trả tiền là acceptor, rồi drawer, rồi endorser; bao thanh toán (<i>factoring</i>) có hoặc không truy đòi."], ["It trades [[short-term debt securities, not cash]]: original maturity of 1 year or less, large denominations, low risk and easy to resell, so yields are low.", "Firms use the money market because it is cheaper than going through a bank: banks must hold required reserves and for a time faced ceilings on deposit rates.", "Mishkin's seven instruments: Treasury bills, fed funds, repo, NCD, commercial paper, banker's acceptance, Eurodollar.", "[[A repo is a short-term secured loan]] (sell, then buy back). [[Fed funds are loans between banks]], usually overnight and unsecured.", "[[Commercial paper]]: issued by companies, unsecured, at most 270 days, with a poor secondary market.", "Viney: on a bill, the acceptor is liable first, then the drawer, then the endorser; factoring can be with or without recourse."]], [5, "Nợ dài hạn và trái phiếu", "Long-term debt and bonds", ["Thị trường vốn: kỳ hạn gốc trên 1 năm (cổ phiếu, trái phiếu).", "[[Mortgagor là người đi vay, mortgagee là người cho vay.]]", "[[Debenture: theo Viney là có bảo đảm, theo Mishkin là không bảo đảm.]] Trái phiếu có bảo đảm theo Mishkin là mortgage bond và equipment trust certificate.", "Trái phiếu kho bạc không có rủi ro vỡ nợ; trái phiếu đô thị miễn thuế liên bang.", "[[Từ BBB (Baa) trở lên là hạng đầu tư, dưới BBB là trái phiếu rác.]]", "[[Trái phiếu có điều khoản mua lại (callable) phải trả lợi suất cao hơn]], vì công ty sẽ gọi lại khi lãi giảm, đúng lúc người giữ đang được lợi."], ["Capital market: original maturity of more than 1 year (stocks, bonds).", "[[The mortgagor is the borrower; the mortgagee is the lender.]]", "[[Debenture: secured in Viney, unsecured in Mishkin.]] In Mishkin, the secured bonds are mortgage bonds and equipment trust certificates.", "Treasury bonds have no default risk; municipal bonds are exempt from federal tax.", "[[BBB (Baa) and above is investment grade; below BBB is a junk bond.]]", "[[A callable bond must pay a higher yield]]: the firm calls it when rates fall, exactly when holders are gaining."]], [7, "Cổ phiếu", "Stocks", ["[[Thứ tự được trả: chủ nợ, rồi cổ đông ưu đãi, cuối cùng cổ đông thường]] (nhận phần còn lại).", "Cổ phiếu ưu đãi: cổ tức cố định, thường không có quyền biểu quyết.", "[[NYSE là thị trường đấu giá; NASDAQ là thị trường OTC]], nhiều dealer cùng đưa giá mua (<i>bid</i>) và giá bán (<i>ask</i>). Chỉ NYSE và NASDAQ là nơi huy động vốn.", "Giá do người trả cao nhất quyết định, tức người thấy rủi ro thấp nhất (lợi suất đòi hỏi thấp nhất).", "ETF là rổ chứng khoán giao dịch như một cổ phiếu, thường theo một chỉ số. ADR đại diện cho cổ phiếu của công ty nước ngoài, giao dịch ở Mỹ."], ["[[Order of payment: creditors, then preferred stockholders, then common stockholders]], who get what is left.", "Preferred stock: a fixed dividend, usually no voting rights.", "[[NYSE is an auction market; NASDAQ is an OTC market]] where several dealers post a bid (buying price) and an ask (selling price). Only NYSE and NASDAQ are places to raise capital.", "The price is set by the highest bidder, the investor who sees the lowest risk (the lowest required return).", "An ETF is a basket of securities that trades like a single stock, usually tracking an index. An ADR stands for shares of a foreign company and trades in the US."]], [10, "Ngân hàng", "Banks", ["[[Tổng tài sản = tổng nợ phải trả + vốn ngân hàng.]] Nợ phải trả là nguồn vốn, tài sản là nơi dùng vốn.", "Nợ phải trả: [[tiền gửi thanh toán rẻ nhất]], tiền gửi không giao dịch lớn nhất và ổn định nhất nhưng đắt nhất, tiền đi vay biến động nhất.", "Tài sản: dự trữ, khoản mục tiền mặt, chứng khoán, và [[cho vay là khoản lớn nhất, kém thanh khoản]].", "Bốn việc của người quản lý ngân hàng: quản lý thanh khoản, quản lý tài sản, quản lý nợ, quản lý vốn.", "Thiếu dự trữ thì bù bằng bốn cách: vay ngân hàng khác, bán chứng khoán, vay Fed, giảm cho vay. [[Giảm cho vay tốn kém nhất]], nên dự trữ dư giống như bảo hiểm.", "[[Nhiều vốn thì an toàn hơn nhưng ROE thấp hơn]] (ROE = ROA × EM)."], ["[[Total assets = total liabilities + bank capital.]] Liabilities are sources of funds; assets are uses of funds.", "Liabilities: [[checkable deposits are the cheapest]], nontransaction deposits the largest and most stable but most costly, borrowings the most volatile.", "Assets: reserves, cash items, securities, and [[loans, the largest item and not very liquid]].", "The bank manager's four tasks: liquidity management, asset management, liability management, capital adequacy management.", "Short of reserves: borrow from other banks, sell securities, borrow from the Fed, or reduce loans. [[Reducing loans is the most costly]], so excess reserves work like insurance.", "[[More capital is safer but gives a lower ROE]] (ROE = ROA × EM)."]], [11, "Quỹ tương hỗ", "Mutual funds", ["Quỹ gom tiền của nhiều nhà đầu tư nhỏ bằng cách bán chứng chỉ quỹ, rồi dùng tiền đó mua chứng khoán.", "[[Quỹ mở: mua và bán lại cho quỹ bất cứ lúc nào theo NAV. Quỹ đóng: số chứng chỉ cố định, không bán lại cho quỹ]], giá do cung cầu trên thị trường.", "Năm lợi ích: trung gian thanh khoản, trung gian mệnh giá, đa dạng hóa, lợi thế chi phí, chuyên môn quản lý.", "[[Load (loại A) thu khi mua, deferred load (loại B) thu khi bán lại, no-load không thu phí mua.]] Phí 12b-1 trả cho tiếp thị, quảng cáo, hoa hồng.", "Quỹ thị trường tiền tệ không có bảo hiểm liên bang. Quỹ phòng hộ (<i>hedge fund</i>): vốn tối thiểu cao, khóa tiền lâu, phí cao, đòn bẩy cao, ít bị quản lý."], ["A fund pools the money of many small investors by selling them shares, and uses it to buy securities.", "[[Open-end: buy and redeem at any time at the NAV. Closed-end: a fixed number of shares that the fund does not buy back]], priced by supply and demand.", "Five benefits: liquidity intermediation, denomination intermediation, diversification, cost advantages, managerial expertise.", "[[A load (class A) is charged when you buy, a deferred load (class B) when you redeem; a no-load fund charges no buying fee.]] A 12b-1 fee pays for marketing, advertising and commissions.", "Money market mutual funds are not federally insured. Hedge funds: a high minimum investment, money locked up for long periods, high fees, high leverage, light regulation."]], [12, "Rủi ro tín dụng", "Credit risk", ["Rủi ro tín dụng: người vay không trả, hoặc trả trễ lãi hay gốc. Gốc rễ là lựa chọn bất lợi (trước khi cho vay) và rủi ro đạo đức (sau khi cho vay).", "[[Sàng lọc giảm lựa chọn bất lợi; giám sát và điều khoản hạn chế giảm rủi ro đạo đức.]] Tài sản bảo đảm và số dư bù giảm thiệt hại khi người vay vỡ nợ.", "Hạn chế tín dụng (<i>credit rationing</i>): từ chối cho vay dù người vay chịu trả lãi cao hơn, hoặc chỉ cho vay một phần số tiền xin vay."], ["Credit risk: the borrower does not repay, or pays interest or principal late. Its roots are adverse selection (before lending) and moral hazard (after lending).", "[[Screening reduces adverse selection; monitoring and restrictive covenants reduce moral hazard.]] Collateral and compensating balances reduce the loss if the borrower defaults.", "Credit rationing: refusing a loan even at a higher rate, or lending only part of the amount requested."]]];
+/* Câu tính: mọi phương án là con số, hoặc cả câu hỏi lẫn phương án có số. Còn lại là câu lý thuyết */
+const isCalcQ=q=>q.o.every(o=>/^[≈+\-\u2212]?\s?\$?[\-\u2212]?\d/.test(o.trim()))||(q.o.some(o=>/\d/.test(o))&&/\d/.test(q.q));
+const thPool=()=>Q.filter(q=>!isCalcQ(q)&&!(window.MOCK_SKIP||[]).includes(q.id));
+const chl=(n,print)=>print?CHN(n):`<a href="#bai-${n}">${CHN(n)}</a>`;
+const FJUMPS=print=>print?'':`<div class="row jumps" role="navigation" aria-label="${t('Đi tới','Jump to')}">${[['ft-ly',t('Lý thuyết trắc nghiệm','MCQ theory')],['ft-nhanh',t('Câu tính nhanh','Quick calculations')],['ft-cthuc',t('Hai công thức','The two formulas')],['ft-cp',t('Bài cổ phiếu','Stock problem')],['ft-tp',t('Bài trái phiếu','Bond problem')]].map(([id,n])=>`<button type="button" class="btn small" data-j="${id}">${n}</button>`).join('')}</div>`;
+function theoryBlock(print){
+  const mk=x=>x.replace(/\[\[(.+?)\]\]/g,'<mark class="thi">$1</mark>');
+  return `<h2 id="ft-ly">${t('2. Lý thuyết trắc nghiệm: khoảng 70% số câu','2. Theory in the MCQs: about 70% of the questions')}</h2>
+  <p>${t('Câu lý thuyết thường hỏi một định nghĩa, cách phân biệt hai khái niệm dễ lẫn, hoặc câu nào đúng, câu nào sai. Đề tập trung vào công cụ tài chính (thị trường tiền tệ, trái phiếu, cổ phiếu) và tổ chức tài chính (ngân hàng, quỹ tương hỗ). Dưới đây là những ý hay bị hỏi nhất; phần tô xanh là chỗ dễ nhầm, cần nhớ chính xác.','Theory questions usually ask for a definition, the difference between two terms that are easy to mix up, or which statement is true or false. The exam focuses on financial instruments (money market, bonds, stocks) and financial institutions (banks, mutual funds). These are the points asked most often; the highlighted parts are easy to mix up, so learn them exactly.')}</p>
+  <div class="two thy">${THY.map(([no,tv,te,iv,ie])=>`<div class="card"><h3>${t(tv,te)} <small>(${chl(no,print)})</small></h3><ul>${(LG()==='vi'?iv:ie).map(x=>`<li>${mk(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <p class="lowline"><span class="tag low">${TSHORT()[3]}</span> ${t(`<b>Thị trường hiệu quả (${chl(9,print)})</b>: buổi ôn tập trước thi không nhắc tới. Nếu gặp, nhớ ý chính: giá đã phản ánh mọi thông tin có sẵn, nên chỉ phần tin bất ngờ mới làm giá thay đổi.`,`<b>Market efficiency (${chl(9,print)})</b>: the final review session did not cover it. If it comes up, remember the main idea: prices already reflect all available information, so only the unexpected part of the news moves them.`)}</p>
+  ${print?'':`<div class="row"><a class="btn primary" href="#trac-nghiem/lythuyet">${t(`Luyện ${thPool().length} câu lý thuyết`,`Practise ${thPool().length} theory questions`)}${I.right}</a></div><p class="mini">${t('Chỉ gồm câu lý thuyết, đã bỏ các câu thuộc phần ít khả năng ra. Câu hỏi bằng tiếng Anh như đề thật, có nút chuyển sang tiếng Việt.','Theory questions only, without the less likely material. Questions are in English, as in the exam, with a switch to Vietnamese.')}</p>`}`;
+}
 function focusVI(print){
-  return `<p>Trang này gom những gì cần cho đề giữa kỳ, theo thứ tự làm bài. Phần <mark class="thi">nền xanh da trời</mark> là phần có trong đề.</p>
+  return `<p>Trang này gom những gì cần cho đề giữa kỳ, theo thứ tự làm bài. Phần <mark class="thi">nền xanh da trời</mark> là phần có trong đề.</p>${FJUMPS(print)}
   <h2>1. Đề thi gồm gì</h2>
   <div class="thi box-thi" style="padding:10px 16px"><ul>
   <li><b>Thời gian:</b> ${EXAMDAY()}, làm trong 75 phút. Mang thêm giấy nháp và máy tính bỏ túi.</li>
@@ -3214,14 +3241,18 @@ function focusVI(print){
   <li><b>Làm tròn:</b> giữ đủ số lẻ đến bước cuối; tiền làm tròn đến cent, lợi suất lấy hai chữ số thập phân.</li>
   </ul></div>
   <p><b>Không thi:</b> thị trường ngoại hối, ngân hàng đầu tư, công ty bảo hiểm và quỹ hưu trí. Các phần này đã được bỏ khỏi bộ tài liệu.</p>
-  <h2>2. Hai công thức phải thuộc</h2>
+  ${theoryBlock(print)}
+  <h2 id="ft-nhanh">3. Câu tính nhanh trong trắc nghiệm</h2>
+  <p>Không cần thuộc công thức phức tạp; hiểu logic là làm được. Các dạng có thể gặp:</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Dạng câu</th><th>Cần nhớ</th><th>Bài</th></tr></thead><tbody>${QUICKCALC().map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${print?CHN(r[2]):`<a href="#bai-${r[2]}">${CHN(r[2])}</a>`}</td></tr>`).join('')}</tbody></table></div>
+  <h2 id="ft-cthuc">4. Hai công thức phải thuộc</h2>
   <div class="f thi"><p class="thi-tag"><b>Mô hình Gordon</b> Tính giá tại cuối giai đoạn tăng nhanh, khi cổ tức đã tăng đều mãi mãi.</p>
   <div class="fx">${FXG()}</div>${DL_GORDON()}</div>
   <div class="f thi"><p class="thi-tag"><b>Giá trái phiếu</b> Tính giá mua và giá bán; chỉ đổi n và i.</p>
   <div class="fx">${FXB}</div>${DL_BOND()}</div>
   <div class="f thi"><p class="thi-tag"><b>Lợi suất nắm giữ</b> Không phải công thức mới: tiền nhận được chia cho tiền bỏ ra.</p>
   <div class="fx">${FXH}</div>${DL_HPR()}</div>
-  <h2>3. Bài tính 1: cổ phiếu hai giai đoạn</h2>
+  <h2 id="ft-cp">5. Bài tính 1: cổ phiếu hai giai đoạn</h2>
   <p><b>Đề mẫu.</b> Một công ty vừa trả cổ tức 2,40 USD mỗi cổ phiếu. Cổ tức dự kiến tăng 15% mỗi năm trong hai năm, sau đó tăng đều 5% mỗi năm mãi mãi. Nhà đầu tư đòi lợi suất 11%/năm. Giá thị trường 52,00 USD. (a) Dự báo cổ tức cuối năm 1, 2 và 3. (b) Ước tính giá ngay sau cổ tức năm 2. (c) Tính giá trị nội tại hôm nay. (d) Có nên mua không?</p>
   <ol class="steps big thi">
   <li><b>Vẽ trục thời gian.</b> Hôm nay là t = 0. Năm 1 và 2 tăng 15%; từ năm 3 tăng đều 5%.</li>
@@ -3236,7 +3267,7 @@ function focusVI(print){
   <li><mark class="thi">Giá cuối năm n phải chiết khấu cùng D<sub>n</sub></mark>, chia (1 + k)<sup>n</sup>, rồi mới cộng.</li>
   <li><mark class="thi">Gordon chỉ dùng được khi k lớn hơn g</mark>. Giai đoạn tăng nhanh không có công thức tắt: chiết khấu từng cổ tức.</li>
   </ul>
-  <h2>4. Bài tính 2: trái phiếu mua rồi bán</h2>
+  <h2 id="ft-tp">6. Bài tính 2: trái phiếu mua rồi bán</h2>
   <p><b>Đề mẫu.</b> Mua trái phiếu kỳ hạn 5 năm ngay sau một lần trả coupon. Mệnh giá 1.000 USD, lãi coupon 6%/năm, trả sáu tháng một lần. YTM là 8% lúc mua và 4% lúc bán, ngay sau lần coupon thứ hai. (a) Tìm C, n, i lúc mua. (b) Giá mua. (c) Giá bán. (d) Lợi suất nắm giữ một năm. Không tái đầu tư coupon.</p>
   <ol class="steps big thi">
   <li><b>a. Đổi về kỳ sáu tháng.</b> C = 1.000 × 6% / 2 = 30 USD; n = 5 × 2 = 10 kỳ; i = 8% / 2 = 4% mỗi kỳ.</li>
@@ -3250,15 +3281,12 @@ function focusVI(print){
   <li><mark class="thi">Trả sáu tháng một lần thì đổi cả ba thứ</mark>: chia đôi coupon, chia đôi lợi suất, nhân đôi số kỳ; nhớ cộng PV của mệnh giá.</li>
   <li><mark class="thi">HPR nhìn lại thời gian đã giữ</mark>: cộng mọi coupon đã nhận, chia cho giá mua (không chia cho giá bán). YTM tăng thì có thể lỗ vốn và HPR âm.</li>
   </ul>
-  <h2>5. Câu tính nhanh trong trắc nghiệm</h2>
-  <p>Không cần thuộc công thức phức tạp; hiểu logic là làm được. Các dạng có thể gặp:</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Dạng câu</th><th>Cần nhớ</th><th>Bài</th></tr></thead><tbody>${QUICKCALC().map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${print?CHN(r[2]):`<a href="#bai-${r[2]}">${CHN(r[2])}</a>`}</td></tr>`).join('')}</tbody></table></div>
   ${print?'':`<h2>Luyện ngay</h2>
   <div class="row"><a class="btn primary" href="#thi-thu">Làm 5 đề thi thử${I.right}</a><a class="btn" href="#bai-tap/stock-x">Bài cổ phiếu kiểu đề thi</a><a class="btn" href="#bai-tap/bond-x">Bài trái phiếu kiểu đề thi</a></div>
   <p class="mini">Hai dạng bài tập kiểu đề thi đổi số liệu mỗi lần làm, nên làm nhiều lần đến khi không còn mắc các lỗi trên.</p>`}`;
 }
 function focusEN(print){
-  return `<p>This page collects what you need for the midterm, in the order you will use it. The <mark class="thi">sky-blue parts</mark> are on the exam.</p>
+  return `<p>This page collects what you need for the midterm, in the order you will use it. The <mark class="thi">sky-blue parts</mark> are on the exam.</p>${FJUMPS(print)}
   <h2>1. What the exam looks like</h2>
   <div class="thi box-thi" style="padding:10px 16px"><ul>
   <li><b>When:</b> ${EXAMDAY()}; 75 minutes. Bring scrap paper and a calculator.</li>
@@ -3268,14 +3296,18 @@ function focusEN(print){
   <li><b>Rounding:</b> keep full precision until the last step; round money to cents and returns to two decimal places.</li>
   </ul></div>
   <p><b>Not on the exam:</b> the foreign exchange market, investment banks, insurance companies and pension funds. These parts have been removed from this pack.</p>
-  <h2>2. The two formulas to learn by heart</h2>
+  ${theoryBlock(print)}
+  <h2 id="ft-nhanh">3. Quick calculations in the MCQs</h2>
+  <p>No complicated formulas are needed; understanding the logic is enough. Types you may meet:</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Question type</th><th>What to remember</th><th>Chapter</th></tr></thead><tbody>${QUICKCALC().map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${print?CHN(r[2]):`<a href="#bai-${r[2]}">${CHN(r[2])}</a>`}</td></tr>`).join('')}</tbody></table></div>
+  <h2 id="ft-cthuc">4. The two formulas to learn by heart</h2>
   <div class="f thi"><p class="thi-tag"><b>Gordon growth model</b> The price at the end of the fast-growth stage, once dividends grow at a constant rate forever.</p>
   <div class="fx">${FXG()}</div>${DL_GORDON()}</div>
   <div class="f thi"><p class="thi-tag"><b>Bond price</b> Gives both the purchase price and the sale price; only n and i change.</p>
   <div class="fx">${FXB}</div>${DL_BOND()}</div>
   <div class="f thi"><p class="thi-tag"><b>Holding period return</b> Not a new formula: what you received divided by what you paid.</p>
   <div class="fx">${FXH}</div>${DL_HPR()}</div>
-  <h2>3. Problem 1: two-stage stock valuation</h2>
+  <h2 id="ft-cp">5. Problem 1: two-stage stock valuation</h2>
   <p><b>Worked problem.</b> A company just paid a dividend of $2.40 per share. Dividends are expected to grow by 15% annually for two years, then by 5% annually forever. Investors require an 11% annual return. The stock trades at $52.00. (a) Forecast the dividends at the end of years 1, 2 and 3. (b) Estimate the share price just after the year 2 dividend. (c) Calculate the intrinsic value today. (d) Should you buy the stock?</p>
   <ol class="steps big thi">
   <li><b>Draw the timeline.</b> Today is t = 0. Years 1 and 2 grow at 15%; from year 3, growth is a constant 5%.</li>
@@ -3290,7 +3322,7 @@ function focusEN(print){
   <li><mark class="thi">Discount the year n price together with D<sub>n</sub></mark>, dividing by (1 + k)<sup>n</sup>, before you add.</li>
   <li><mark class="thi">The Gordon model works only when k is above g.</mark> The fast-growth stage has no shortcut: discount each dividend.</li>
   </ul>
-  <h2>4. Problem 2: buying a bond and selling it</h2>
+  <h2 id="ft-tp">6. Problem 2: buying a bond and selling it</h2>
   <p><b>Worked problem.</b> You buy a five-year bond just after a coupon payment. Face value $1,000, annual coupon rate 6%, paid every six months. The YTM is 8% at purchase and 4% when you sell, just after the second coupon. (a) Find C, n and i at purchase. (b) Purchase price. (c) Sale price. (d) One-year holding period return. Coupons are not reinvested.</p>
   <ol class="steps big thi">
   <li><b>a. Convert to six-month periods.</b> C = 1,000 × 6% / 2 = $30; n = 5 × 2 = 10 periods; i = 8% / 2 = 4% per period.</li>
@@ -3304,17 +3336,17 @@ function focusEN(print){
   <li><mark class="thi">Semiannual payments change all three inputs</mark>: halve the coupon, halve the yield, double the periods; and remember the PV of the face value.</li>
   <li><mark class="thi">HPR looks back at the time held</mark>: add every coupon received and divide by the purchase price (not the sale price). If the YTM rises, there can be a capital loss and a negative HPR.</li>
   </ul>
-  <h2>5. Quick calculations in the MCQ part</h2>
-  <p>No complicated formulas are needed; understanding the logic is enough. Types you may meet:</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Question type</th><th>What to remember</th><th>Chapter</th></tr></thead><tbody>${QUICKCALC().map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${print?CHN(r[2]):`<a href="#bai-${r[2]}">${CHN(r[2])}</a>`}</td></tr>`).join('')}</tbody></table></div>
   ${print?'':`<h2>Practise now</h2>
   <div class="row"><a class="btn primary" href="#thi-thu">Take the 5 mock exams${I.right}</a><a class="btn" href="#bai-tap/stock-x">Exam-style stock problem</a><a class="btn" href="#bai-tap/bond-x">Exam-style bond problem</a></div>
   <p class="mini">Both exam-style problems change their numbers every time, so repeat them until you no longer make the mistakes above.</p>`}`;
 }
 const focusBody=print=>LG()==='vi'?focusVI(print):focusEN(print);
-function focusView(m){
-  m.innerHTML=`<header class="band head sky tabs"><p class="meta">${t('Đề thi gồm gì, hai bài tính và cách giải','What the exam looks like, and both problems solved step by step')}</p><h1>${t('Trọng tâm thi','Exam focus')}</h1>${subnav(KNOW(),'trong-tam')}</header><div id="fb0">${focusBody(false)}</div>`;
+function focusView(m,arg){
+  m.innerHTML=`<header class="band head sky tabs"><p class="meta">${t('Đề thi gồm gì, lý thuyết trắc nghiệm, hai bài tính và cách giải','What the exam looks like, the MCQ theory, and both problems solved step by step')}</p><h1>${t('Trọng tâm thi','Exam focus')}</h1>${subnav(KNOW(),'trong-tam')}</header><div id="fb0">${focusBody(false)}</div>`;
   tipify($('#fb0',m),8);
+  const go=(id,b2)=>{const el=$('#'+id,m);if(el)el.scrollIntoView({behavior:b2||'smooth',block:'start'});};
+  $$('[data-j]',m).forEach(b=>b.onclick=()=>go(b.dataset.j));
+  if(arg==='ly-thuyet')setTimeout(()=>go('ft-ly','auto'),120);
 }
 
 /* ---------- Trắc nghiệm: thẻ câu hỏi ---------- */
@@ -3373,7 +3405,7 @@ function quizView(m,arg,go){
   m.innerHTML=`<header class="band head tabs"><h1>${t('Trắc nghiệm theo bài','MCQ practice')}</h1>${subnav(EXAM(),'trac-nghiem')}</header>
   <p>${t('Câu hỏi hiện bằng tiếng Anh như đề thi. Nút <b lang="vi">Xem bằng tiếng Việt</b> trên thanh tiến độ chuyển câu sang tiếng Việt, bấm lần nữa để về tiếng Anh. Trả lời xong sẽ thấy giải thích, kể cả vì sao các phương án khác sai. Câu có ghi "Mishkin Ch." bám bài tập Pearson trên LMS.','Questions are in English, as in the exam. The <b lang="vi">Xem bằng tiếng Việt</b> button on the progress bar switches them to Vietnamese; press it again for English. After each answer you see why the right option is right and why the others are wrong. Questions marked "Mishkin Ch." follow the Pearson homework on the LMS.')}</p>
   <div class="box"><div class="row">
-  <label class="inline">${t('Phạm vi','Scope')} <select id="sc">${readLessons().length?`<option value="dahoc">${t('Các bài đã học','Finished chapters')} (${Q.filter(q=>readLessons().includes(q.l)).length})</option>`:''}<option value="tron">${t('Trộn tất cả các bài','All chapters mixed')}</option>${L.map(l=>`<option value="${l.no}">${CHN(l.no)}: ${esc(LX(l).title)}</option>`).join('')}<option value="pearson">${t('Câu bám bài tập Pearson','Pearson homework style')} (${Q.filter(q=>q.s).length})</option><option value="sai"></option></select></label>
+  <label class="inline">${t('Phạm vi','Scope')} <select id="sc">${readLessons().length?`<option value="dahoc">${t('Các bài đã học','Finished chapters')} (${Q.filter(q=>readLessons().includes(q.l)).length})</option>`:''}<option value="tron">${t('Trộn tất cả các bài','All chapters mixed')}</option><option value="lythuyet">${t('Câu lý thuyết trọng tâm','Key theory questions')} (${thPool().length})</option>${L.map(l=>`<option value="${l.no}">${CHN(l.no)}: ${esc(LX(l).title)}</option>`).join('')}<option value="pearson">${t('Câu bám bài tập Pearson','Pearson homework style')} (${Q.filter(q=>q.s).length})</option><option value="sai"></option></select></label>
   <label class="inline">${t('Số câu','Questions')} <select id="nq"><option>10</option><option>20</option><option value="999">${t('Tất cả','All')}</option></select></label>
   <button class="btn primary" id="go">${t('Bắt đầu','Start')}</button></div>${quizHint()}</div><div id="qs"></div>`;
   const wOpt=$('#sc option[value=sai]',m);const paintW=()=>{wOpt.textContent=`${t('Các câu đã làm sai','Questions you got wrong')} (${wrongList().length})`;};paintW();
@@ -3382,7 +3414,7 @@ function quizView(m,arg,go){
   const hg=$('#hintgo',m);if(hg)hg.onclick=()=>{$('#sc',m).value=hg.dataset.sc;start();};
   function start(pool){
     const sc=$('#sc',m).value, n=+$('#nq',m).value;
-    let list=pool||(sc==='tron'?Q:sc==='dahoc'?Q.filter(q=>readLessons().includes(q.l)):sc==='sai'?wrongList():sc==='pearson'?Q.filter(q=>q.s):Q.filter(q=>q.l===+sc));
+    let list=pool||(sc==='tron'?Q:sc==='dahoc'?Q.filter(q=>readLessons().includes(q.l)):sc==='sai'?wrongList():sc==='pearson'?Q.filter(q=>q.s):sc==='lythuyet'?thPool():Q.filter(q=>q.l===+sc));
     list=shuffle(list).slice(0,pool?999:n);
     const box=$('#qs',m);if(!list.length){box.innerHTML=`<p class="empty">${sc==='sai'?t('Chưa có câu sai nào. Làm thêm vài phiên trộn rồi quay lại.','No wrong answers yet. Do a few mixed sessions and come back.'):sc==='dahoc'?t('Bạn chưa đánh dấu học xong bài nào. Chọn một bài ở ô Phạm vi.','You have not finished any chapter yet. Pick a chapter in Scope.'):t('Không có câu nào trong phạm vi này.','No questions in this scope.')}</p>`;return;}
     let k=0,right=0;const wrong=[],res=[];
@@ -3622,10 +3654,10 @@ function printView(m){
   <h2>${t('Đề thi có gì','What is on the exam')}</h2>
   <ul><li class="thi">${t('Thứ Năm 17/12/2026, bắt đầu đúng 18:30, làm trong 75 phút: 20 câu trắc nghiệm bằng tiếng Anh (khoảng 70% lý thuyết) và 2 bài tính.','Thursday 17 December 2026, starting at 18:30 sharp, 75 minutes: 20 multiple-choice questions in English (about 70% theory) and 2 problems.')}</li>
   <li class="thi">${t('Hai bài tính: định giá cổ phiếu hai giai đoạn (Bài 8) và trái phiếu mua rồi bán, tính lợi suất nắm giữ (Bài 6). Xem phần Trọng tâm thi ngay sau trang này.','The two problems: two-stage stock valuation (Chapter 8) and a bond bought then sold, with its holding period return (Chapter 6). See Exam focus on the next page.')}</li>
-  <li>${t('Trắc nghiệm hỏi các công cụ tài chính và các tổ chức tài chính (ngân hàng, quỹ tương hỗ), có vài câu tính nhanh. Cuối mỗi bài có khung "Đề hỏi gì ở bài này".','The MCQs cover financial instruments and financial institutions (banks, mutual funds), with a few quick calculations. Each chapter ends with a "What the exam asks" box.')}</li>
+  <li>${t('Trắc nghiệm hỏi các công cụ tài chính và các tổ chức tài chính (ngân hàng, quỹ tương hỗ), có vài câu tính nhanh. Các ý lý thuyết hay hỏi nhất được gom trong phần Trọng tâm thi. Cuối mỗi bài có khung "Đề hỏi gì ở bài này".','The MCQs cover financial instruments and financial institutions (banks, mutual funds), with a few quick calculations. The theory points asked most often are collected in Exam focus. Each chapter ends with a "What the exam asks" box.')}</li>
   <li>${t('Không thi: thị trường ngoại hối, ngân hàng đầu tư, bảo hiểm và quỹ hưu trí.','Not on the exam: the foreign exchange market, investment banks, insurance companies and pension funds.')}</li>
-  ${PRIO()?`<li>${t('Các bài trong file xếp theo mức ưu tiên: hai bài tính trong đề lên đầu, rồi tới các bài có câu tính nhanh, phần lý thuyết, và cuối cùng là phần ít khả năng ra. Trong mỗi bài, mục trọng tâm đứng trước, mục ít khả năng ra nằm cuối và có nhãn riêng.','The chapters in this file are sorted by priority: the two exam problems first, then the chapters with quick calculations, then the theory, and the less likely material last. Inside each chapter, the key sections come first and the less likely ones are at the end, labelled.')}</li>`:''}</ul>
-  <div class="pbreak"></div><div class="band head sky"><p class="meta">${t('Đề thi gồm gì, hai bài tính và cách giải','What the exam looks like, and both problems solved step by step')}</p><h1>${t('Trọng tâm thi','Exam focus')}</h1></div>${focusBody(true)}
+  ${PRIO()?`<li>${t('Các bài trong file xếp theo mức ưu tiên: hai bài tính trong đề lên đầu, rồi tới lý thuyết trắc nghiệm (công cụ tài chính, rồi tổ chức tài chính kèm câu tính nhanh), cuối cùng là phần ít khả năng ra. Trong mỗi bài, mục trọng tâm đứng trước, mục ít khả năng ra nằm cuối và có nhãn riêng.','The chapters in this file are sorted by priority: the two exam problems first, then the MCQ theory (financial instruments, then financial institutions with the quick calculations), and the less likely material last. Inside each chapter, the key sections come first and the less likely ones are at the end, labelled.')}</li>`:''}</ul>
+  <div class="pbreak"></div><div class="band head sky"><p class="meta">${t('Đề thi gồm gì, lý thuyết trắc nghiệm, hai bài tính và cách giải','What the exam looks like, the MCQ theory, and both problems solved step by step')}</p><h1>${t('Trọng tâm thi','Exam focus')}</h1></div>${focusBody(true)}
   <div class="pbreak"></div><h2>${t('Mục lục','Contents')}</h2>
   ${(PRIO()?PGROUPS.map(G=>[G[LG()][0],G.ls]):PARTS.map((P,i)=>[t('Phần','Part')+' '+(i+1)+'. '+P[LG()][0],P.ls])).map(([nm,ls])=>`<p style="margin:.7em 0 .15em"><b>${nm}</b></p><ul class="tocl">${ls.map(no=>`<li>${CHN(no)}. ${esc(LL[no-1].title)}</li>`).join('')}</ul>`).join('')}
   <p>${t('Phụ lục A. Bảng công thức. Phụ lục B. Từ điển Anh-Việt.','Appendix A. Formula sheet. Appendix B. Glossary EN-VI.')}</p>`;
