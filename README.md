@@ -10,7 +10,7 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 - **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 146 trang.
 - **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 142 trang.
 - **FMI-Mock-Exams-EN.pdf**: 5 đề thi thử để làm trên giấy, đáp án và lời giải ngay sau mỗi đề, 36 trang.
-- **De-thi-thu-FMI-VI.pdf**: cùng 5 đề, câu hỏi tiếng Anh kèm bản dịch tiếng Việt, 44 trang.
+- **De-thi-thu-FMI-VI.pdf**: cùng 5 đề bằng tiếng Việt, cùng thứ tự đáp án, 36 trang.
 
 ## Web có gì
 
@@ -19,7 +19,7 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 - **Knowledge**: 12 bài chia 6 phần, đi từ ý tưởng gốc (chiết khấu dòng tiền) tới từng thị trường và các tổ chức tài chính (ngân hàng, quỹ tương hỗ, quản lý rủi ro); trọng tâm thi; bảng công thức; từ điển Anh-Việt.
 - Mỗi bài đi theo một mạch: ý chính, rồi từng phần theo thứ tự khái niệm, công thức, ví dụ, lỗi hay gặp, tự kiểm tra. Khung công thức nào cũng có dòng "Nói đơn giản" và "Nhận ra khi", kèm giải thích từng biến.
 - **Tra cứu tức thời**: rê chuột (hoặc chạm trên điện thoại) vào thuật ngữ hay ký hiệu có gạch chấm, ví dụ CF, YTM, k<sub>e</sub>, để xem giải thích ngắn ngay tại chỗ. Bấm phím / hoặc nút kính lúp để tìm bất kỳ thuật ngữ, ký hiệu hay mục bài nào.
-- **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
+- **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên. Đề hiện bằng tiếng Anh; nút "Xem bằng tiếng Việt" chuyển cả đề sang tiếng Việt mà vẫn giữ bài đang làm; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
 
 ## Trọng tâm thi
 
