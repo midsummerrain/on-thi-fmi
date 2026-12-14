@@ -1,27 +1,32 @@
 # Ôn thi giữa kỳ FMI
 
-Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo giáo trình Mishkin (Ch.1, 2, 6, 11, 12, 13, 15) và Viney (Ch.2, 4).
+Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo giáo trình Mishkin (Ch.1, 2, 6, 11, 12, 13, 17, 20, 23) và Viney (Ch.2, 4).
 
 **Mở web ôn tập: https://midsummerrain.github.io/on-thi-fmi/**
 
 ## Trong repo có gì
 
 - **index.html**: web ôn tập, chính là trang ở link trên. Cũng có thể tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng.
-- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 111 trang.
-- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 107 trang.
+- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 146 trang.
+- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 142 trang.
+- **FMI-Mock-Exams-EN.pdf**: 5 đề thi thử để làm trên giấy, đáp án và lời giải ngay sau mỗi đề, 36 trang.
+- **De-thi-thu-FMI-VI.pdf**: cùng 5 đề, câu hỏi tiếng Anh kèm bản dịch tiếng Việt, 44 trang.
 
 ## Web có gì
 
 - Hai tab: **Knowledge** (Kiến thức) và **Mock exam** (Thi thử).
 - Mặc định tiếng Anh vì đề thi bằng tiếng Anh. Nút **EN / VI** trên thanh đầu trang đổi toàn bộ nội dung sang tiếng Việt.
-- **Knowledge**: 10 bài chia 5 phần, đi từ ý tưởng gốc (chiết khấu dòng tiền) tới từng thị trường; trọng tâm thi; bảng công thức; từ điển Anh-Việt.
+- **Knowledge**: 12 bài chia 6 phần, đi từ ý tưởng gốc (chiết khấu dòng tiền) tới từng thị trường và các tổ chức tài chính (ngân hàng, quỹ tương hỗ, quản lý rủi ro); trọng tâm thi; bảng công thức; từ điển Anh-Việt.
 - Mỗi bài đi theo một mạch: ý chính, rồi từng phần theo thứ tự khái niệm, công thức, ví dụ, lỗi hay gặp, tự kiểm tra. Khung công thức nào cũng có dòng "Nói đơn giản" và "Nhận ra khi", kèm giải thích từng biến.
 - **Tra cứu tức thời**: rê chuột (hoặc chạm trên điện thoại) vào thuật ngữ hay ký hiệu có gạch chấm, ví dụ CF, YTM, k<sub>e</sub>, để xem giải thích ngắn ngay tại chỗ. Bấm phím / hoặc nút kính lúp để tìm bất kỳ thuật ngữ, ký hiệu hay mục bài nào.
-- **Mock exam**: đề thi thử có giờ (20 câu trắc nghiệm và 3 bài tính), trắc nghiệm theo bài (255 câu có giải thích), bài tập tính tự đổi số.
+- **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
 
 ## Trọng tâm thi
 
-Đề giữa kỳ có một bài tính định giá cổ phiếu hai giai đoạn (Bài 8); phần này tô xanh da trời. Trắc nghiệm thì hỏi mọi bài đã học.
+- Thi thứ Năm 17/12/2026, bắt đầu đúng 18:30, làm trong 75 phút.
+- 20 câu trắc nghiệm (khoảng 70% lý thuyết về công cụ và tổ chức tài chính, còn lại là câu tính nhanh) và 2 bài tính: định giá cổ phiếu hai giai đoạn (Bài 8) và trái phiếu mua rồi bán, tính lợi suất nắm giữ (Bài 6). Các phần này tô xanh da trời.
+- Chỉ cần thuộc hai công thức: mô hình Gordon và giá trái phiếu.
+- Không thi: thị trường ngoại hối, ngân hàng đầu tư, bảo hiểm và quỹ hưu trí. Các phần này đã được bỏ khỏi bộ tài liệu.
 
 ## Lưu ý
 
