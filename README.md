@@ -7,8 +7,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 ## Trong repo có gì
 
 - **index.html**: web ôn tập, chính là trang ở link trên. Cũng có thể tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng.
-- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 152 trang.
-- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 148 trang.
+- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 163 trang.
+- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 160 trang.
 - **FMI-Mock-Exams-EN.pdf**: 5 đề thi thử để làm trên giấy, đáp án và lời giải ngay sau mỗi đề, 36 trang.
 - **De-thi-thu-FMI-VI.pdf**: cùng 5 đề bằng tiếng Việt, cùng thứ tự đáp án, 36 trang.
 
@@ -19,7 +19,7 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 - **Knowledge**: 12 bài về chiết khấu dòng tiền, từng thị trường và các tổ chức tài chính (ngân hàng, quỹ tương hỗ, quản lý rủi ro); trọng tâm thi; bảng công thức; từ điển Anh-Việt.
 - **Xếp theo mức ưu tiên** (mặc định): hai bài tính trong đề lên đầu (Bài 1, 6, 8), rồi lý thuyết trắc nghiệm về công cụ tài chính (Bài 2, 3, 4, 5, 7) và tổ chức tài chính kèm câu tính nhanh (Bài 10, 11, 12), cuối cùng là phần ít khả năng ra (Bài 9). Trong mỗi bài, mục trọng tâm đứng trước, mục ít khả năng ra nằm cuối và có nhãn riêng; khung Nhớ nhanh, Đề hỏi gì và bảng công thức cũng xếp như vậy. Nút **Thứ tự bài** đổi về thứ tự giáo trình.
 - Mỗi bài đi theo một mạch: ý chính, rồi từng phần theo thứ tự khái niệm, công thức, ví dụ, lỗi hay gặp, tự kiểm tra. Khung công thức nào cũng có dòng "Nói đơn giản" và "Nhận ra khi", kèm giải thích từng biến.
-- **Trọng tâm thi** đi theo thứ tự làm bài: lý thuyết trắc nghiệm (những ý hay hỏi nhất của 7 bài, chỗ dễ nhầm tô xanh, có nút luyện riêng câu lý thuyết), câu tính nhanh, hai công thức phải thuộc, rồi hai bài tính giải từng bước.
+- **Trọng tâm thi** đi theo thứ tự làm bài: lý thuyết trắc nghiệm (bảng từ khóa tiếng Anh theo từng bài, đúng chữ đề hay dùng, kèm tên tiếng Việt và giải thích bằng lời dễ hiểu; đầu mỗi bài ghi đề hay hỏi gì, chỗ đề hay gài tô xanh; có nút luyện riêng câu lý thuyết), câu tính nhanh, hai công thức phải thuộc, rồi hai bài tính giải từng bước.
 - **Tra cứu tức thời**: rê chuột (hoặc chạm trên điện thoại) vào thuật ngữ hay ký hiệu có gạch chấm, ví dụ CF, YTM, k<sub>e</sub>, để xem giải thích ngắn ngay tại chỗ. Bấm phím / hoặc nút kính lúp để tìm bất kỳ thuật ngữ, ký hiệu hay mục bài nào.
 - **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên; đề thi thử và đề ngẫu nhiên lấy ít câu ở phần ít khả năng ra; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
 - Câu trắc nghiệm ở mọi chỗ (đề thi thử, trắc nghiệm theo bài, phần thử trong bài) chỉ hiện một ngôn ngữ, mặc định tiếng Anh như đề thật. Nút "Xem bằng tiếng Việt" chuyển sang tiếng Việt mà vẫn giữ câu đang làm.
