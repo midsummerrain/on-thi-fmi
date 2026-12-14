@@ -19,7 +19,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 - **Knowledge**: 12 bài chia 6 phần, đi từ ý tưởng gốc (chiết khấu dòng tiền) tới từng thị trường và các tổ chức tài chính (ngân hàng, quỹ tương hỗ, quản lý rủi ro); trọng tâm thi; bảng công thức; từ điển Anh-Việt.
 - Mỗi bài đi theo một mạch: ý chính, rồi từng phần theo thứ tự khái niệm, công thức, ví dụ, lỗi hay gặp, tự kiểm tra. Khung công thức nào cũng có dòng "Nói đơn giản" và "Nhận ra khi", kèm giải thích từng biến.
 - **Tra cứu tức thời**: rê chuột (hoặc chạm trên điện thoại) vào thuật ngữ hay ký hiệu có gạch chấm, ví dụ CF, YTM, k<sub>e</sub>, để xem giải thích ngắn ngay tại chỗ. Bấm phím / hoặc nút kính lúp để tìm bất kỳ thuật ngữ, ký hiệu hay mục bài nào.
-- **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên. Đề hiện bằng tiếng Anh; nút "Xem bằng tiếng Việt" chuyển cả đề sang tiếng Việt mà vẫn giữ bài đang làm; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
+- **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
+- Câu trắc nghiệm ở mọi chỗ (đề thi thử, trắc nghiệm theo bài, phần thử trong bài) chỉ hiện một ngôn ngữ, mặc định tiếng Anh như đề thật. Nút "Xem bằng tiếng Việt" chuyển sang tiếng Việt mà vẫn giữ câu đang làm.
 
 ## Trọng tâm thi
 

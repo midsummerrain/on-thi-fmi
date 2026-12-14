@@ -3073,7 +3073,7 @@ function lessonView(m,no,arg){
   <div class="where noprint" id="where" hidden><span id="wh"></span><button class="btn small" type="button" id="wtoc">${t('Mục lục','Contents')}</button></div>
   <nav class="toc-l noprint" aria-label="${t('Các mục trong bài','Sections in this chapter')}"><b>${t('Trong bài này','In this chapter')}</b><ol id="toc"></ol></nav>
   <div class="quick"><b>${t('Nhớ nhanh','Key points')}</b><ul>${quickOf(l).map(x=>`<li>${x}</li>`).join('')}</ul></div>
-  ${qs.length>=2?`<div class="box noprint" id="pre"><b class="who">${t('Thử trả lời trước khi đọc','Try before you read')}</b><p class="muted" style="margin:.2em 0">${t('Không tính điểm, đoán sai cũng không sao. Thử trước giúp bạn để ý đúng chỗ khi đọc.','Not scored, and wrong guesses are fine. Trying first makes you notice the right parts while reading.')}</p></div>`:''}
+  ${qs.length>=2?`<div class="box noprint" id="pre"><b class="who">${t('Thử trả lời trước khi đọc','Try before you read')}</b><p class="muted" style="margin:.2em 0">${t('Không tính điểm, đoán sai cũng không sao. Thử trước giúp bạn để ý đúng chỗ khi đọc.','Not scored, and wrong guesses are fine. Trying first makes you notice the right parts while reading.')}</p><div class="row" id="presw"></div></div>`:''}
   <div class="lesson" id="lc">${l.html}</div>
   <div class="asks"><b class="who">${t('Đề hỏi gì ở bài này','What the exam asks')}</b>${l.asksNote?`<p class="mini">${l.asksNote}</p>`:''}<ul>${l.asks.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <section class="band noprint" id="endbox"><div class="eb">
@@ -3083,7 +3083,8 @@ function lessonView(m,no,arg){
   <div class="pager noprint">${prev?`<a class="btn" href="#bai-${prev.no}">${I.left}${CHN(prev.no)}</a>`:'<span></span>'}${next?`<a class="btn" href="#bai-${next.no}">${CHN(next.no)}${I.right}</a>`:`<a class="btn" href="#thi-thu">${t('Thi thử','Mock exam')}${I.right}</a>`}</div>`;
   const lc=$('#lc',m);$$('.f',lc).forEach((b,j)=>{b.dataset.l=no;b.dataset.j=j;});
   tipify(lc,no);tipify($('.asks',m),no);tipify($('.quick',m),no);
-  const pre=$('#pre',m);if(pre)qs.slice(0,2).forEach((q,i)=>pre.appendChild(qCard(q,{num:t('Câu ','Question ')+(i+1),record:false})));
+  const pre=$('#pre',m);if(pre){const mkp=(q,i)=>ord=>qCard(q,{num:t('Câu ','Question ')+(i+1),record:false,order:ord});qs.slice(0,2).forEach((q,i)=>pre.appendChild(mkp(q,i)()));
+    $('#presw',pre).appendChild(exlBtn(()=>$$('.q',pre).forEach((old,i)=>qSwap(old,mkp(qs[i],i))),'small'));}
   const toc=$('#toc',m);
   $$('#lc section',m).forEach((sec,i)=>{sec.id='muc-'+(i+1);const h3=$('h3',sec);if(!h3)return;
     const name=h3.textContent.trim();const li=h(`<li><button type="button">${esc(name)}</button></li>`);$('button',li).onclick=()=>sec.scrollIntoView({behavior:'smooth',block:'start'});toc.appendChild(li);});
@@ -3247,19 +3248,29 @@ function recordQ(q,ok){const s=S.quiz[q.id]||{r:0,w:0};ok?s.r++:s.w++;s.last=ok?
 /* Phương án chỉ có số kiểu tiếng Anh: đổi sang kiểu tiếng Việt khi đề hiện bằng tiếng Việt ($1,040.50 thành 1.040,50 USD; 4.40% thành 4,40%) */
 const viN=n=>n.replace(/,/g,'\u0001').replace(/\./g,',').replace(/\u0001/g,'.');
 function viNum(s){return String(s).replace(/([\u2212-]?)\$(\d[\d,]*(?:\.\d+)?)(\s?(?:million|m)\b)?|(\d[\d,]*\.\d+|\d{1,3}(?:,\d{3})+(?![\d.]))/g,(m,sg,n,mil,pl)=>pl?viN(pl):(sg||'')+viN(n)+(mil?' triệu':'')+' USD').replace(/ and /g,' và ');}
+const EXL=()=>S.set.exl==='vi'?'vi':'en';
+const exlLabel=()=>EXL()==='en'?'Xem bằng tiếng Việt':'View in English';
+/* Nút đổi ngôn ngữ câu hỏi; redraw vẽ lại các câu đang hiện mà không mất câu đã chọn */
+function exlBtn(redraw,cls){const b=h(`<button type="button" class="btn ${cls||''}" lang="${EXL()==='en'?'vi':'en'}">${exlLabel()}</button>`);
+  b.onclick=()=>{S.set.exl=EXL()==='en'?'vi':'en';save();b.textContent=exlLabel();b.lang=EXL()==='en'?'vi':'en';redraw();};return b;}
+/* Vẽ lại một câu bằng ngôn ngữ đang chọn, giữ thứ tự phương án, câu đã chọn và lời giải đã hiện */
+function qSwap(old,mk){const c=mk(old._order);
+  if(old._done){c._pick=old._pick;c._reveal();}
+  else if(old._pick!==null&&old._pick!==undefined){c._pick=old._pick;$$('.opt',c).forEach(x=>x.classList.toggle('picked',+x.dataset.i===old._pick));}
+  old.replaceWith(c);return c;}
 const ovOf=(q,oi)=>q.ov&&q.ov[oi]&&q.ov[oi]!==q.o[oi]?q.ov[oi]:viNum(q.o[oi]);
 function qCard(q,opts){
-  opts=opts||{};const order=opts.order||optOrder(q);const ml=opts.lang, vi=!ml&&LG()==='vi';
+  opts=opts||{};const order=opts.order||optOrder(q);const ml=opts.lang||EXL();
   const qtx=ml==='vi'?`<div class="qt" lang="vi">${esc(q.qv||q.q)}</div>`:`<div class="qt" lang="en">${esc(q.q)}</div>`;
   const otx=oi=>ml==='vi'?`<span lang="vi">${esc(ovOf(q,oi))}</span>`:`<span lang="en">${esc(q.o[oi])}</span>`;
-  const el=h(`<div class="q"><div class="qn"><span>${esc(opts.num||'')}</span><span>${CHN(q.l)}${q.s?`, Mishkin Ch.${q.s}`:''}</span></div>${qtx}${vi&&q.qv?`<div class="qv">${esc(q.qv)}</div>`:''}
-    <div class="opts">${order.map((oi,k)=>`<button type="button" class="opt" data-i="${oi}"><span class="k">${KEYS[k]}</span><span>${otx(oi)}${vi&&q.ov&&q.ov[oi]&&q.ov[oi]!==q.o[oi]?`<span class="ov">${esc(q.ov[oi])}</span>`:''}</span></button>`).join('')}</div><div class="fbw"></div></div>`);
-  el._q=q;el._pick=null;
-  function reveal(pick){
+  const el=h(`<div class="q"><div class="qn"><span>${esc(opts.num||'')}</span><span>${CHN(q.l)}${q.s?`, Mishkin Ch.${q.s}`:''}</span></div>${qtx}
+    <div class="opts">${order.map((oi,k)=>`<button type="button" class="opt" data-i="${oi}"><span class="k">${KEYS[k]}</span><span>${otx(oi)}</span></button>`).join('')}</div><div class="fbw"></div></div>`);
+  el._q=q;el._pick=null;el._order=order;el._done=false;
+  function reveal(pick){el._done=true;
     $$('.opt',el).forEach(b=>{b.disabled=true;const i=+b.dataset.i;if(i===q.a)b.classList.add('right');else if(i===pick)b.classList.add('wrong');});
     const ok=pick===q.a, right=$(`.opt[data-i="${q.a}"] .k`,el).textContent;
     const v=pick===null?`<div class="verdict none">${I.dot}${t('Chưa trả lời. Đáp án:','Not answered. Answer:')} ${right}</div>`:ok?`<div class="verdict right">${I.check}${t('Đúng','Correct')}</div>`:`<div class="verdict wrong">${I.x}${t('Sai. Đáp án đúng là','Wrong. The answer is')} ${right}</div>`;
-    $('.fbw',el).innerHTML=`<div class="fb">${v}<div class="fe">${esc(ml?(ml==='en'&&QEE[q.n]?QEE[q.n]:q.e):expOf(q))}</div><div style="margin-top:4px"><a href="#bai-${q.l}">${t('Xem lại Bài','Review Chapter')} ${q.l}</a>${q.s?t(`, hoặc Ch.${q.s} trong sách Pearson`,`, or Ch.${q.s} in the Pearson book`):''}</div></div>`;
+    $('.fbw',el).innerHTML=`<div class="fb">${v}<div class="fe">${esc(ml==='en'&&QEE[q.n]?QEE[q.n]:q.e)}</div><div style="margin-top:4px"><a href="#bai-${q.l}">${t('Xem lại Bài','Review Chapter')} ${q.l}</a>${q.s?t(`, hoặc Ch.${q.s} trong sách Pearson`,`, or Ch.${q.s} in the Pearson book`):''}</div></div>`;
     tipify($('.fe',el),q.l);
     return ok;
   }
@@ -3281,7 +3292,7 @@ function quizHint(){
 }
 function quizView(m,arg,go){
   m.innerHTML=`<header class="band head tabs"><h1>${t('Trắc nghiệm theo bài','MCQ practice')}</h1>${subnav(EXAM(),'trac-nghiem')}</header>
-  <p>${t('Câu hỏi bằng tiếng Anh như đề thi, có bản dịch tiếng Việt bên dưới. Trả lời xong sẽ thấy giải thích, kể cả vì sao các phương án khác sai. Câu có ghi "Mishkin Ch." bám bài tập Pearson trên LMS.','Questions are in English, as in the exam. After each answer you see why the right option is right and why the others are wrong. Questions marked "Mishkin Ch." follow the Pearson homework on the LMS.')}</p>
+  <p>${t('Câu hỏi hiện bằng tiếng Anh như đề thi. Nút <b lang="vi">Xem bằng tiếng Việt</b> trên thanh tiến độ chuyển câu sang tiếng Việt, bấm lần nữa để về tiếng Anh. Trả lời xong sẽ thấy giải thích, kể cả vì sao các phương án khác sai. Câu có ghi "Mishkin Ch." bám bài tập Pearson trên LMS.','Questions are in English, as in the exam. The <b lang="vi">Xem bằng tiếng Việt</b> button on the progress bar switches them to Vietnamese; press it again for English. After each answer you see why the right option is right and why the others are wrong. Questions marked "Mishkin Ch." follow the Pearson homework on the LMS.')}</p>
   <div class="box"><div class="row">
   <label class="inline">${t('Phạm vi','Scope')} <select id="sc">${readLessons().length?`<option value="dahoc">${t('Các bài đã học','Finished chapters')} (${Q.filter(q=>readLessons().includes(q.l)).length})</option>`:''}<option value="tron">${t('Trộn tất cả các bài','All chapters mixed')}</option>${L.map(l=>`<option value="${l.no}">${CHN(l.no)}: ${esc(LX(l).title)}</option>`).join('')}<option value="pearson">${t('Câu bám bài tập Pearson','Pearson homework style')} (${Q.filter(q=>q.s).length})</option><option value="sai"></option></select></label>
   <label class="inline">${t('Số câu','Questions')} <select id="nq"><option>10</option><option>20</option><option value="999">${t('Tất cả','All')}</option></select></label>
@@ -3296,14 +3307,14 @@ function quizView(m,arg,go){
     list=shuffle(list).slice(0,pool?999:n);
     const box=$('#qs',m);if(!list.length){box.innerHTML=`<p class="empty">${sc==='sai'?t('Chưa có câu sai nào. Làm thêm vài phiên trộn rồi quay lại.','No wrong answers yet. Do a few mixed sessions and come back.'):sc==='dahoc'?t('Bạn chưa đánh dấu học xong bài nào. Chọn một bài ở ô Phạm vi.','You have not finished any chapter yet. Pick a chapter in Scope.'):t('Không có câu nào trong phạm vi này.','No questions in this scope.')}</p>`;return;}
     let k=0,right=0;const wrong=[],res=[];
-    const head=h(`<div style="margin-top:14px"><div class="row between"><b id="pg"></b><small class="muted">${t('Phím 1 đến 4 hoặc A đến D để chọn, Enter để sang câu tiếp','Keys 1 to 4 or A to D to answer, Enter for the next question')}</small></div><div class="bar" style="margin-top:6px"><i id="pb"></i></div></div>`);
+    const head=h(`<div style="margin-top:14px"><div class="row between"><b id="pg"></b><span class="row"><small class="muted">${t('Phím 1 đến 4 hoặc A đến D để chọn, Enter để sang câu tiếp','Keys 1 to 4 or A to D to answer, Enter for the next question')}</small><span id="swq"></span></span></div><div class="bar" style="margin-top:6px"><i id="pb"></i></div></div>`);
     box.innerHTML='';box.appendChild(head);const slot=document.createElement('div');box.appendChild(slot);
     const paint=()=>{$('#pg',box).textContent=t(`Câu ${Math.min(k+1,list.length)}/${list.length}, đúng ${right}`,`Question ${Math.min(k+1,list.length)}/${list.length}, ${right} right`);$('#pb',box).style.width=(k/list.length*100)+'%';};
+    const addNext=(card,focus)=>{const nb=h(`<button class="btn primary" style="margin-top:10px">${k+1<list.length?t('Câu tiếp','Next question')+I.right:t('Xem kết quả','See results')}</button>`);nb.onclick=next;$('.fbw',card).appendChild(nb);if(focus)nb.focus();};
+    const mk=(ord,again)=>{const q=list[k];const card=qCard(q,{num:t('Câu ','Question ')+(k+1),order:ord,record:again?false:undefined,onAnswer:ok=>{res.push([q,ok]);if(ok)right++;else wrong.push(q);paint();addNext(card,true);}});return card;};
+    $('#swq',head).appendChild(exlBtn(()=>{const old=$('.q',slot);if(!old)return;const c=qSwap(old,ord=>mk(ord,old._done));if(c._done)addNext(c,false);},'small'));
     function show(){
-      paint();slot.innerHTML='';const q=list[k];
-      const card=qCard(q,{num:t('Câu ','Question ')+(k+1),onAnswer:ok=>{res.push([q,ok]);if(ok)right++;else wrong.push(q);paint();
-        const nb=h(`<button class="btn primary" style="margin-top:10px">${k+1<list.length?t('Câu tiếp','Next question')+I.right:t('Xem kết quả','See results')}</button>`);nb.onclick=next;$('.fbw',card).appendChild(nb);nb.focus();}});
-      slot.appendChild(card);
+      paint();slot.innerHTML='';slot.appendChild(mk());
     }
     function next(){k++;if(k<list.length)show();else end();}
     function end(){
@@ -3381,7 +3392,6 @@ function exView(m,arg){
 const MQ=()=>window.MOCKS||[], MX=()=>window.MOCK_EX||[];
 const mockName=i=>i>=0?t(`Đề ${i+1}`,`Exam ${i+1}`):t('Đề ngẫu nhiên','Random exam');
 /* Đề chỉ hiện một ngôn ngữ, mặc định tiếng Anh như đề thật; nút trong đề chuyển sang tiếng Việt mà không mất bài đang làm */
-const EXL=()=>S.set.exl==='vi'?'vi':'en';
 let EXAM_ON=null;
 function inLang(l,f){const a=window.LANG;window.LANG=l;try{return f();}finally{window.LANG=a;}}
 function mockSet(i){
