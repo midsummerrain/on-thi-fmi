@@ -341,7 +341,7 @@ mark{background:var(--hl);color:var(--hl-ink);padding:0 2px}
 @media (max-width:760px){
   .nav{display:none}
   .top .in{justify-content:space-between;min-height:52px}
-  .tabbar{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;left:0;right:0;bottom:0;z-index:28;background:var(--bg);border-top:2px solid var(--line);padding:0 0 env(safe-area-inset-bottom)}
+  .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:28;background:var(--bg);border-top:2px solid var(--line);padding:0 0 env(safe-area-inset-bottom)}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--ink);font-size:.72rem;font-weight:500;padding:7px 0 6px}
   .tabbar a .ic{width:22px;height:22px}
   .tabbar a[aria-current="page"]{background:var(--hl);color:var(--hl-ink);font-weight:600}
@@ -577,6 +577,18 @@ dl.kw dt b{display:block;line-height:1.4}
 dl.kw dt .vn{display:block;font-size:.86rem;font-weight:500;color:var(--ink2);line-height:1.4;margin-top:3px}
 @media (max-width:640px){dl.kw > div{grid-template-columns:1fr}dl.kw dt{padding-bottom:0}dl.kw dd{padding-left:0;padding-top:4px}}
 @media print{dl.kw > div,.thy-ch p.lead{break-inside:avoid}.thy-ch h3,.thy-ch p.lead{break-after:avoid}.row.jumps{display:none}}
+
+/* Tab Note */
+ol.notes{list-style:none;margin:10px 0 16px;padding:0}
+.note{background:var(--paper);border:var(--bw) solid var(--line);padding:10px 14px 4px;margin:0 0 10px}
+.note.ok{border-style:dashed}
+.note .nb{font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.note .nm{margin:.4em 0 .5em;font-size:.86rem;color:var(--ink2)}
+.note .row{margin-bottom:8px}
+.note-bar{margin:16px 0 0;justify-content:space-between}
+label.nchk{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
+#nsel{position:fixed;z-index:35}
+@media print{.note{break-inside:avoid}#nsel{display:none!important}}
 
 </style>
 </head>
@@ -2762,6 +2774,7 @@ const I={
   sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   left:sv('<path d="M15 5l-7 7 7 7"/>'), right:sv('<path d="M9 5l7 7-7 7"/>'),
   clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  note:sv('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>'),
   back:sv('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'),
   dot:sv('<circle cx="12" cy="12" r="7"/>'), near:sv('<path d="M4 9c3-3 5 3 8 0s5 3 8 0M4 15c3-3 5 3 8 0s5 3 8 0"/>')
 };
@@ -2775,10 +2788,10 @@ const mmss=t=>{t=Math.max(0,Math.floor(t));const m=Math.floor(t/60),s=t%60;retur
 
 /* ---------- Lưu tiến độ ---------- */
 const KEY='fmi-on-thi-v2';
-const DEF={cards:{},quiz:{},read:{},readOn:{},gen:{},newDay:{d:0,n:0},last:null,mocks:[],set:{lang:'en',theme:''}};
+const DEF={cards:{},quiz:{},read:{},readOn:{},gen:{},newDay:{d:0,n:0},last:null,mocks:[],notes:[],set:{lang:'en',theme:''}};
 let S=load();
 function load(){let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
-  const o=Object.assign({},JSON.parse(JSON.stringify(DEF)),s);o.set=Object.assign({},DEF.set,s.set||{});if(!Array.isArray(o.mocks))o.mocks=[];return o;}
+  const o=Object.assign({},JSON.parse(JSON.stringify(DEF)),s);o.set=Object.assign({},DEF.set,s.set||{});if(!Array.isArray(o.mocks))o.mocks=[];if(!Array.isArray(o.notes))o.notes=[];return o;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 /* ---------- Ngôn ngữ: mặc định tiếng Anh vì đề thi bằng tiếng Anh ---------- */
@@ -2947,8 +2960,8 @@ function lookupUI(box,focus){
   const inp=$('.lk-in',box),res=$('.lk-res',box);inp.oninput=()=>{res.innerHTML=lookup(inp.value);};if(focus)inp.focus();return inp;}
 function openLookup(){const p=$('#lkp');if(!p.hidden){p.hidden=true;return;}p.hidden=false;p.innerHTML='<div class="lk-wrap"></div>';lookupUI($('.lk-wrap',p),true);}
 
-/* ---------- Khung trang: hai tab ---------- */
-const NAV=()=>[['',t('Kiến thức','Knowledge'),'book',['','bai-n','trong-tam','cong-thuc','tu-dien','bai-giang','in']],['thi-thu',t('Thi thử','Mock exam'),'clock',['thi-thu','trac-nghiem','bai-tap','de-in']]];
+/* ---------- Khung trang: ba tab ---------- */
+const NAV=()=>[['',t('Kiến thức','Knowledge'),'book',['','bai-n','trong-tam','cong-thuc','tu-dien','bai-giang','in']],['thi-thu',t('Thi thử','Mock exam'),'clock',['thi-thu','trac-nghiem','bai-tap','de-in']],['note','Note','note',['note']]];
 const KNOW=()=>[['',t('Các bài','Chapters')],['trong-tam',t('Trọng tâm thi','Exam focus')],['cong-thuc',t('Công thức','Formulas')],['tu-dien',t('Từ điển Anh-Việt','Glossary EN-VI')]];
 const EXAM=()=>[['thi-thu',t('Thi thử đầy đủ','Full mock exam')],['trac-nghiem',t('Trắc nghiệm theo bài','MCQ practice')],['bai-tap',t('Bài tập tính','Calculations')]];
 const subnav=(items,cur)=>`<nav class="subnav noprint" aria-label="${t('Mục con','Sections')}">${items.map(([k,x])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${x}</a>`).join('')}</nav>`;
@@ -2979,6 +2992,7 @@ function route(){
   else if(p==='thi-thu')mockView(main);
   else if(p==='in')printView(main);
   else if(p==='de-in')mockPrint(main);
+  else if(p==='note')noteView(main);
   else knowHome(main);
   window.scrollTo(0,0);
   const x=main.querySelector('h1');document.title=(p===''||!x?'':x.textContent+' ')+t('(Ôn thi FMI)','(FMI Midterm)');
@@ -3681,12 +3695,77 @@ function printView(m){
   fxList($('#pf',m),false);
 }
 
+/* ---------- Note: ghi chú của người học, lưu trong trình duyệt (nằm trong S nên có trong file sao lưu) ---------- */
+const NOTES=()=>{if(!Array.isArray(S.notes))S.notes=[];return S.notes;};
+function addNote(x,src){x=String(x||'').replace(/\r/g,'').trim();if(!x)return false;
+  NOTES().unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),x:x.slice(0,4000),src:src||null,d:Date.now(),ok:false});save();return true;}
+const noteDate=d=>{const o=new Date(d),loc=LG()==='vi'?'vi-VN':'en-GB';return o.toLocaleDateString(loc,{day:'numeric',month:'numeric'})+', '+o.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});};
+function copyText(s){const ok=()=>toast(t('Đã sao chép, dán vào đâu cũng được','Copied, paste it anywhere'));
+  const old=()=>{const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand('copy');}catch(e){}ta.remove();r?ok():toast(t('Trình duyệt không cho sao chép','The browser blocked copying'),true);};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(ok,old);else old();}
+function noteView(m){
+  m.innerHTML=`<header class="band head"><p class="meta">${t('Ghi những gì cần nhớ, rồi đọc lại trước giờ vào lớp','Write down what you need to remember, then read it again before class')}</p><h1>Note</h1></header>
+  <form class="box noprint" id="nf"><label for="nt"><b>${t('Thêm ghi chú','Add a note')}</b></label>
+  <textarea id="nt" rows="3" placeholder="${t('Ví dụ: Mortgagor là người đi vay, mortgagee là người cho vay.','E.g. The mortgagor is the borrower; the mortgagee is the lender.')}"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn primary" type="submit">${t('Lưu ghi chú','Save note')}</button><span class="mini">${t('hoặc bấm Ctrl + Enter','or press Ctrl + Enter')}</span></div></form>
+  <p class="mini noprint">${t('Ghi nhanh khi đang học: ở bất kỳ trang nào, bôi đen một đoạn chữ rồi bấm nút “Ghi vào Note” hiện ngay bên dưới; ghi chú sẽ kèm đường dẫn về đúng trang đó. Ghi chú lưu trong trình duyệt này và có trong file sao lưu tiến độ (cuối tab Kiến thức).','Quick capture while studying: on any page, select some text and press the “Save to Note” button that appears below it; the note keeps a link back to that page. Notes are stored in this browser and included in the progress backup (at the bottom of the Knowledge tab).')}</p>
+  <div id="nl"></div>`;
+  const ta=$('#nt',m),f=$('#nf',m),nl=$('#nl',m);let only=false;
+  const find=id=>NOTES().find(n=>n.id===id);
+  const body=n=>esc(n.x).replace(/\n/g,'<br>');
+  const card=n=>`<li class="note${n.ok?' ok':''}" data-id="${n.id}"><div class="nb">${body(n)}</div>
+    <p class="nm">${n.ok?`<span class="tag ok">${I.check}${t('Đã nhớ','Remembered')}</span> `:''}${n.src?`<a href="${esc(n.src.h)}">${esc(n.src.l)}</a>, `:''}${noteDate(n.d)}</p>
+    <div class="row noprint"><button type="button" class="btn small" data-a="ok">${n.ok?t('Chuyển về chưa nhớ','Mark as not yet'):t('Đánh dấu đã nhớ','Mark as remembered')}</button><button type="button" class="btn small" data-a="ed">${t('Sửa','Edit')}</button><button type="button" class="btn small" data-a="del">${t('Xóa','Delete')}</button></div></li>`;
+  function draw(){
+    const all=NOTES(),left=all.filter(n=>!n.ok),done=all.filter(n=>n.ok),list=only?left:left.concat(done);
+    nl.innerHTML=all.length?`<div class="row note-bar noprint"><b>${t(`${all.length} ghi chú, ${left.length} chưa nhớ`,`${all.length} ${all.length===1?'note':'notes'}, ${left.length} not yet remembered`)}</b>
+      <label class="nchk"><input type="checkbox" id="nonly"${only?' checked':''}> ${t('Chỉ hiện ghi chú chưa nhớ','Only notes not yet remembered')}</label></div>
+      <div class="row noprint" style="margin:6px 0 4px"><button type="button" class="btn small" id="ncp">${t('Sao chép tất cả','Copy all')}</button><button type="button" class="btn small" id="npr">${t('In ghi chú','Print notes')}</button></div>
+      ${list.length?`<ol class="notes">${list.map(card).join('')}</ol>`:`<p class="box">${t('Đã nhớ hết các ghi chú. Bỏ dấu ở ô bên trên để xem lại.','Every note is marked as remembered. Untick the box above to see them again.')}</p>`}`
+      :`<p class="box">${t('Chưa có ghi chú nào. Viết điều cần nhớ vào ô bên trên, hoặc bôi đen một đoạn chữ ở trang bài học rồi bấm “Ghi vào Note”.','No notes yet. Write what you need to remember in the box above, or select some text on a chapter page and press “Save to Note”.')}</p>`;
+    const on=$('#nonly',nl);if(on)on.onchange=()=>{only=on.checked;draw();};
+    const cp=$('#ncp',nl);if(cp)cp.onclick=()=>copyText(left.concat(done).map(n=>'- '+n.x.replace(/\n/g,'\n  ')+(n.src?' ('+n.src.l+')':'')+(n.ok?t(' [đã nhớ]',' [remembered]'):'')).join('\n'));
+    const pr=$('#npr',nl);if(pr)pr.onclick=()=>window.print();
+    $$('[data-a="del"]',nl).forEach(b=>{const id=b.closest('li').dataset.id;arm(b,t('Bấm lần nữa để xóa','Press again to delete'),()=>{S.notes=NOTES().filter(n=>n.id!==id);save();draw();toast(t('Đã xóa ghi chú','Note deleted'));});});
+  }
+  nl.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const li=b.closest('li'),n=li&&find(li.dataset.id);if(!n)return;
+    if(b.dataset.a==='ok'){n.ok=!n.ok;save();draw();}
+    else if(b.dataset.a==='ed'){$('.nb',li).innerHTML=`<textarea rows="4" aria-label="${t('Sửa ghi chú','Edit note')}">${esc(n.x)}</textarea><div class="row" style="margin-top:6px"><button type="button" class="btn small primary" data-a="sv">${t('Lưu','Save')}</button><button type="button" class="btn small" data-a="cc">${t('Hủy','Cancel')}</button></div>`;const x=$('textarea',li);x.focus();x.setSelectionRange(x.value.length,x.value.length);}
+    else if(b.dataset.a==='sv'){const v=$('textarea',li).value.replace(/\r/g,'').trim();if(v){n.x=v.slice(0,4000);save();}draw();}
+    else if(b.dataset.a==='cc')draw();});
+  f.onsubmit=e=>{e.preventDefault();if(addNote(ta.value)){ta.value='';draw();toast(t('Đã lưu ghi chú','Note saved'));}else ta.focus();};
+  ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();f.onsubmit(e);}};
+  draw();
+}
+/* Bôi đen chữ ở bất kỳ trang nào: hiện nút "Ghi vào Note" ngay dưới đoạn chữ */
+function selNote(){
+  const b=document.createElement('button');b.type='button';b.id='nsel';b.className='btn small primary';b.hidden=true;document.body.appendChild(b);
+  let tm=null,cur=null;const hide=()=>{b.hidden=true;cur=null;};
+  const upd=()=>{const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return hide();
+    const x=s.toString().replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim(),an=s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement);
+    if(x.length<2||!an||!an.closest('#app')||an.closest('textarea,input,select')||/^#note/.test(location.hash))return hide();
+    const r=s.getRangeAt(0).getBoundingClientRect();if(!r.width&&!r.height)return hide();
+    const app=$('#app'),h1=app.querySelector('h1');let sec=null;
+    $$('h2,h3',app).forEach(h=>{if(h.compareDocumentPosition(an)&Node.DOCUMENT_POSITION_FOLLOWING)sec=h;});
+    const clean=e=>e.textContent.replace(/\s+/g,' ').trim();
+    const bn=location.hash.match(/^#bai-(\d+)/),lab=(bn?CHN(bn[1])+': ':'')+(h1?clean(h1):document.title)+(sec&&clean(sec)?': '+clean(sec):'');
+    cur={x,src:{h:location.hash||'#',l:lab.slice(0,160)}};
+    b.textContent=t('+ Ghi vào Note','+ Save to Note');b.hidden=false;
+    const bw=b.offsetWidth,bh=b.offsetHeight;let y=r.bottom+10;if(y+bh>innerHeight-72)y=r.top-bh-10;
+    b.style.left=Math.min(Math.max(8,r.left+r.width/2-bw/2),innerWidth-bw-8)+'px';b.style.top=Math.max(66,y)+'px';};
+  document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(upd,220);});
+  addEventListener('scroll',()=>{if(!b.hidden)upd();},{passive:true});
+  b.addEventListener('mousedown',e=>e.preventDefault());
+  b.onclick=()=>{if(cur&&addNote(cur.x,cur.src)){toast(t(`Đã ghi vào Note (${NOTES().filter(n=>!n.ok).length} chưa nhớ)`,`Saved to Note (${NOTES().filter(n=>!n.ok).length} not yet remembered)`));const s=getSelection();if(s)s.removeAllRanges();}hide();};
+}
+
 /* ---------- Khởi động ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
   applyTheme();
   $('#theme').onclick=()=>{S.set.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme();};
   $$('#lang button').forEach(b=>b.onclick=()=>{if(S.set.lang===b.dataset.l)return;S.set.lang=b.dataset.l;save();if(EXAM_ON)EXAM_ON.keep=true;const y=scrollY;route();scrollTo(0,y);});
   $('#lkb').innerHTML=I.search;$('#lkb').onclick=openLookup;
+  selNote();
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();const p=$('#lkp');if(p.hidden)openLookup();else{const i=$('.lk-in',p);if(i)i.focus();}}
     else if(e.key==='Escape'){hideTip();const p=$('#lkp');if(!p.hidden)p.hidden=true;}});
   document.addEventListener('click',e=>{const p=$('#lkp');if(!p.hidden&&!e.target.closest('#lkp,#lkb'))p.hidden=true;if(e.target.closest('#lkp a'))p.hidden=true;});

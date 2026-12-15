@@ -14,7 +14,7 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 
 ## Web có gì
 
-- Hai tab: **Knowledge** (Kiến thức) và **Mock exam** (Thi thử).
+- Ba tab: **Knowledge** (Kiến thức), **Mock exam** (Thi thử) và **Note**.
 - Mặc định tiếng Anh vì đề thi bằng tiếng Anh. Nút **EN / VI** trên thanh đầu trang đổi toàn bộ nội dung sang tiếng Việt.
 - **Knowledge**: 12 bài về chiết khấu dòng tiền, từng thị trường và các tổ chức tài chính (ngân hàng, quỹ tương hỗ, quản lý rủi ro); trọng tâm thi; bảng công thức; từ điển Anh-Việt.
 - **Xếp theo mức ưu tiên** (mặc định): hai bài tính trong đề lên đầu (Bài 1, 6, 8), rồi lý thuyết trắc nghiệm về công cụ tài chính (Bài 2, 3, 4, 5, 7) và tổ chức tài chính kèm câu tính nhanh (Bài 10, 11, 12), cuối cùng là phần ít khả năng ra (Bài 9). Trong mỗi bài, mục trọng tâm đứng trước, mục ít khả năng ra nằm cuối và có nhãn riêng; khung Nhớ nhanh, Đề hỏi gì và bảng công thức cũng xếp như vậy. Nút **Thứ tự bài** đổi về thứ tự giáo trình.
@@ -22,6 +22,7 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 - **Trọng tâm thi** đi theo thứ tự làm bài: lý thuyết trắc nghiệm (bảng từ khóa tiếng Anh theo từng bài, đúng chữ đề hay dùng, kèm tên tiếng Việt và giải thích bằng lời dễ hiểu; đầu mỗi bài ghi đề hay hỏi gì, chỗ đề hay gài tô xanh; có nút luyện riêng câu lý thuyết), câu tính nhanh, hai công thức phải thuộc, rồi hai bài tính giải từng bước.
 - **Tra cứu tức thời**: rê chuột (hoặc chạm trên điện thoại) vào thuật ngữ hay ký hiệu có gạch chấm, ví dụ CF, YTM, k<sub>e</sub>, để xem giải thích ngắn ngay tại chỗ. Bấm phím / hoặc nút kính lúp để tìm bất kỳ thuật ngữ, ký hiệu hay mục bài nào.
 - **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên; đề thi thử và đề ngẫu nhiên lấy ít câu ở phần ít khả năng ra; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
+- **Note**: ghi lại những gì cần nhớ để đọc lại trước giờ vào lớp. Viết thẳng vào ô ghi chú, hoặc bôi đen một đoạn chữ ở bất kỳ trang nào rồi bấm "Ghi vào Note" (ghi chú kèm đường dẫn về đúng chỗ đó). Có nút đánh dấu đã nhớ, sửa, xóa, sao chép tất cả và in.
 - Câu trắc nghiệm ở mọi chỗ (đề thi thử, trắc nghiệm theo bài, phần thử trong bài) chỉ hiện một ngôn ngữ, mặc định tiếng Anh như đề thật. Nút "Xem bằng tiếng Việt" chuyển sang tiếng Việt mà vẫn giữ câu đang làm.
 
 ## Trọng tâm thi
