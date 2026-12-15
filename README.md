@@ -9,8 +9,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 - **index.html**: web ôn tập, chính là trang ở link trên. Cũng có thể tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng.
 - **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 163 trang.
 - **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 160 trang.
-- **FMI-Mock-Exams-EN.pdf**: 5 đề thi thử để làm trên giấy, đáp án và lời giải ngay sau mỗi đề, 36 trang.
-- **De-thi-thu-FMI-VI.pdf**: cùng 5 đề bằng tiếng Việt, cùng thứ tự đáp án, 36 trang.
+- **FMI-Mock-Exams-EN.pdf**: 5 đề thi thử để làm trên giấy, đáp án và lời giải ngay sau mỗi đề (vì sao đúng, vì sao từng phương án sai), 68 trang.
+- **De-thi-thu-FMI-VI.pdf**: cùng 5 đề bằng tiếng Việt, cùng thứ tự đáp án, 67 trang.
 - **Note-truoc-gio-thi-VI.pdf**: tóm tắt những gì cần nhớ để đọc ngay trước giờ thi, 6 trang.
 - **Pre-exam-Note-EN.pdf**: cùng bản tóm tắt bằng tiếng Anh, 6 trang.
 
@@ -23,6 +23,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 - Mỗi bài đi theo một mạch: ý chính, rồi từng phần theo thứ tự khái niệm, công thức, ví dụ, lỗi hay gặp, tự kiểm tra. Khung công thức nào cũng có dòng "Nói đơn giản" và "Nhận ra khi", kèm giải thích từng biến.
 - **Trọng tâm thi** đi theo thứ tự làm bài: lý thuyết trắc nghiệm (bảng từ khóa tiếng Anh theo từng bài, đúng chữ đề hay dùng, kèm tên tiếng Việt và giải thích bằng lời dễ hiểu; đầu mỗi bài ghi đề hay hỏi gì, chỗ đề hay gài tô xanh; có nút luyện riêng câu lý thuyết), câu tính nhanh, hai công thức phải thuộc, rồi hai bài tính giải từng bước.
 - **Tra cứu tức thời**: rê chuột (hoặc chạm trên điện thoại) vào thuật ngữ hay ký hiệu có gạch chấm, ví dụ CF, YTM, k<sub>e</sub>, để xem giải thích ngắn ngay tại chỗ. Bấm phím / hoặc nút kính lúp để tìm bất kỳ thuật ngữ, ký hiệu hay mục bài nào.
+- **Mock exam** có hai chế độ: **Thi thật** (tính giờ, chấm khi nộp) và **Luyện tập** (chọn đáp án là thấy ngay đúng hay sai kèm lời giải, không tính giờ).
+- **Lời giải trắc nghiệm** cho cả 261 câu: câu hỏi nói lại bằng lời thường, vì sao đáp án đúng (giải thích từng thuật ngữ, câu tính đi từng bước), vì sao từng phương án sai, và mẹo nhớ. Các phương án dài gần bằng nhau, không đoán được đáp án qua độ dài.
 - **Mock exam**: 5 đề thi thử giống đề thật (75 phút, 20 câu trắc nghiệm và 2 bài tính) cùng một đề ngẫu nhiên; đề thi thử và đề ngẫu nhiên lấy ít câu ở phần ít khả năng ra; trắc nghiệm theo bài (261 câu có giải thích); bài tập tính tự đổi số, có hai dạng giống hệt đề thi.
 - **Note**: bản tóm tắt soạn sẵn những gì cần nhớ, mở ra đọc ngay trước khi vào phòng thi (có bản PDF bên dưới). Bên dưới là phần ghi chú riêng của bạn. Viết thẳng vào ô ghi chú, hoặc bôi đen một đoạn chữ ở bất kỳ trang nào rồi bấm "Ghi vào Note" (ghi chú kèm đường dẫn về đúng chỗ đó). Có nút đánh dấu đã nhớ, sửa, xóa, sao chép tất cả và in.
 - Câu trắc nghiệm ở mọi chỗ (đề thi thử, trắc nghiệm theo bài, phần thử trong bài) chỉ hiện một ngôn ngữ, mặc định tiếng Anh như đề thật. Nút "Xem bằng tiếng Việt" chuyển sang tiếng Việt mà vẫn giữ câu đang làm.
