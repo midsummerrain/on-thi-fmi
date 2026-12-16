@@ -14,7 +14,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 
 ## Web có gì
 
-- Bốn tab: **Knowledge** (Kiến thức), **Mock exam** (Thi thử), **Dictionary** và **Note**.
+- Năm tab: **Knowledge** (Kiến thức), **Mock exam** (Thi thử), **Dictionary**, **Note** và **Quiz online**.
+- **Quiz online**: 20 câu quiz trên lớp ngày 12/11/2026, tách riêng khỏi các câu tự soạn. Chọn đáp án là thấy ngay đúng hay sai, kèm lời giải từng phương án; có điểm và nút làm lại câu sai. Ở bài học, Trọng tâm thi, Công thức và Note, ý có trong quiz được tô tím nếu đã tô xanh, tô cam nếu chưa.
 - **Dictionary**: 246 thuật ngữ, mỗi từ một dòng nghĩa tiếng Anh và một dòng nghĩa tiếng Việt, định nghĩa theo giáo trình Mishkin và slide Viney. Lọc Tất cả hoặc Trọng tâm thi (116 từ xuất hiện nhiều trong câu trắc nghiệm, cộng thuật ngữ của hai bài tính), xếp A-Z hoặc theo bài, ô tìm kiếm gõ không dấu cũng được.
 - Mặc định tiếng Anh vì đề thi bằng tiếng Anh. Nút **EN / VI** trên thanh đầu trang đổi toàn bộ nội dung sang tiếng Việt.
 - **Knowledge**: 12 bài về chiết khấu dòng tiền, từng thị trường và các tổ chức tài chính (ngân hàng, quỹ tương hỗ, quản lý rủi ro); trọng tâm thi; bảng công thức; từ điển Anh-Việt.
