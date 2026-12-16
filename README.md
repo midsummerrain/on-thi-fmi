@@ -7,8 +7,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 ## Trong repo có gì
 
 - **index.html**: web ôn tập, chính là trang ở link trên. Cũng có thể tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng.
-- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 163 trang.
-- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 160 trang.
+- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 181 trang (phụ lục B là từ điển 246 thuật ngữ).
+- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 178 trang.
 - **FMI-Mock-Exams-EN.pdf**: 5 đề thi thử để làm trên giấy, đáp án và lời giải ngay sau mỗi đề (vì sao đúng, vì sao từng phương án sai), 68 trang.
 - **De-thi-thu-FMI-VI.pdf**: cùng 5 đề bằng tiếng Việt, cùng thứ tự đáp án, 67 trang.
 - **Note-truoc-gio-thi-VI.pdf**: tóm tắt những gì cần nhớ để đọc ngay trước giờ thi, 6 trang.
@@ -16,7 +16,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 
 ## Web có gì
 
-- Ba tab: **Knowledge** (Kiến thức), **Mock exam** (Thi thử) và **Note**.
+- Bốn tab: **Knowledge** (Kiến thức), **Mock exam** (Thi thử), **Dictionary** và **Note**.
+- **Dictionary**: 246 thuật ngữ, mỗi từ một dòng nghĩa tiếng Anh và một dòng nghĩa tiếng Việt, định nghĩa theo giáo trình Mishkin và slide Viney. Lọc Tất cả hoặc Trọng tâm thi (116 từ xuất hiện nhiều trong câu trắc nghiệm, cộng thuật ngữ của hai bài tính), xếp A-Z hoặc theo bài, ô tìm kiếm gõ không dấu cũng được.
 - Mặc định tiếng Anh vì đề thi bằng tiếng Anh. Nút **EN / VI** trên thanh đầu trang đổi toàn bộ nội dung sang tiếng Việt.
 - **Knowledge**: 12 bài về chiết khấu dòng tiền, từng thị trường và các tổ chức tài chính (ngân hàng, quỹ tương hỗ, quản lý rủi ro); trọng tâm thi; bảng công thức; từ điển Anh-Việt.
 - **Xếp theo mức ưu tiên** (mặc định): hai bài tính trong đề lên đầu (Bài 1, 6, 8), rồi lý thuyết trắc nghiệm về công cụ tài chính (Bài 2, 3, 4, 5, 7) và tổ chức tài chính kèm câu tính nhanh (Bài 10, 11, 12), cuối cùng là phần ít khả năng ra (Bài 9). Trong mỗi bài, mục trọng tâm đứng trước, mục ít khả năng ra nằm cuối và có nhãn riêng; khung Nhớ nhanh, Đề hỏi gì và bảng công thức cũng xếp như vậy. Nút **Thứ tự bài** đổi về thứ tự giáo trình.
