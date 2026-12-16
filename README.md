@@ -7,8 +7,8 @@ Bộ tài liệu ôn giữa kỳ môn Financial Markets & Institutions, theo gi�
 ## Trong repo có gì
 
 - **index.html**: web ôn tập, chính là trang ở link trên. Cũng có thể tải file về máy rồi mở bằng Edge hoặc Chrome, không cần mạng.
-- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 181 trang (phụ lục B là từ điển 246 thuật ngữ).
-- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 178 trang.
+- **FMI-Study-Guide-EN.pdf**: bản tiếng Anh để đọc và in, 178 trang (phụ lục B là từ điển 246 thuật ngữ).
+- **Huong-dan-hoc-FMI-VI.pdf**: cùng nội dung bằng tiếng Việt, 176 trang.
 - **FMI-Mock-Exams-EN.pdf**: 5 đề thi thử để làm trên giấy, đáp án và lời giải ngay sau mỗi đề (vì sao đúng, vì sao từng phương án sai), 68 trang.
 - **De-thi-thu-FMI-VI.pdf**: cùng 5 đề bằng tiếng Việt, cùng thứ tự đáp án, 67 trang.
 - **Note-truoc-gio-thi-VI.pdf**: tóm tắt những gì cần nhớ để đọc ngay trước giờ thi, 6 trang.
